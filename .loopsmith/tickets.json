@@ -622,14 +622,14 @@
     "requirements": [],
     "story": "",
     "depends_on": [],
-    "status": "ready",
+    "status": "in_progress",
     "key": "gate:tests",
     "parent": "",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "qa",
-    "assignee": "",
+    "assignee": "fixer:tests",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -644,6 +644,18 @@
         "status": "ready",
         "by": "qa",
         "note": "defect found in QA round 1"
+      },
+      {
+        "t": 1796411442.0,
+        "status": "assigned",
+        "by": "fixer:tests",
+        "note": ""
+      },
+      {
+        "t": 1796411442.0,
+        "status": "in_progress",
+        "by": "fixer:tests",
+        "note": ""
       }
     ]
   }
