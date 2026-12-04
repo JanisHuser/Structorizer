@@ -1,44 +1,57 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { DiagramElement } from '../types';
 import './DiagramCanvas.css';
-import { ExportService } from '../services/exportService';
 
-/**
- * Renders the diagram area with drag-and-drop functionality
- */
-export const DiagramCanvas: React.FC = () => {
-  const [elements, setElements] = useState<any[]>([]);
+interface DiagramCanvasProps {
+  elements?: DiagramElement[];
+  onElementsChange?: (elements: DiagramElement[]) => void;
+}
+
+export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({ 
+  elements = [], 
+  onElementsChange 
+}) => {
+  const [diagramElements, setDiagramElements] = useState<DiagramElement[]>(elements);
   const canvasRef = useRef<HTMLDivElement>(null);
 
-  // Handle drop event for elements
+  // Handle drag start from palette
+  const handleDragStart = (e: React.DragEvent, elementType: string) => {
+    e.dataTransfer.setData('elementType', elementType);
+  };
+
+  // Handle drop on canvas
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     const elementType = e.dataTransfer.getData('elementType');
-    if (elementType) {
-      const newElement = {
-        id: `element-${Date.now()}`,
-        type: elementType,
-        content: `New ${elementType} element`,
-        children: []
-      };
-      setElements([...elements, newElement]);
+    
+    if (!elementType || !canvasRef.current) return;
+
+    const rect = canvasRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const newElement: DiagramElement = {
+      id: `element-${Date.now()}`,
+      type: elementType,
+      content: `New ${elementType}`,
+      children: []
+    };
+
+    setDiagramElements(prev => [...prev, newElement]);
+    
+    if (onElementsChange) {
+      onElementsChange([...diagramElements, newElement]);
     }
   };
 
-  // Handle drag over event
+  // Handle drag over
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
 
-  const handleExport = async () => {
-    if (canvasRef.current) {
-      try {
-        await ExportService.exportDiagramAsPNG(canvasRef.current, 'diagram.png');
-      } catch (error) {
-        console.error('Export failed:', error);
-        // In a real app, we might want to show an error message to the user
-        alert('Failed to export diagram. Please try again.');
-      }
-    }
+  // Handle element click to select
+  const handleElementClick = (id: string) => {
+    console.log(`Selected element: ${id}`);
   };
 
   return (
@@ -50,24 +63,31 @@ export const DiagramCanvas: React.FC = () => {
     >
       <div className="canvas-header">
         <h2>Diagram Canvas</h2>
-        <button 
-          className="export-button"
-          onClick={handleExport}
-          title="Export as PNG"
-        >
-          Export PNG
-        </button>
+        <p>Drag elements from the palette to create your diagram</p>
       </div>
-      <p>Drag elements from the palette to create your diagram</p>
-      {elements.length === 0 ? (
+      
+      {diagramElements.length === 0 ? (
         <div className="empty-canvas">
-          <p>Canvas is empty. Start by dragging elements from the palette.</p>
+          <p>Drop elements here to start building your diagram</p>
         </div>
       ) : (
         <div className="diagram-elements">
-          {elements.map(element => (
-            <div key={element.id} className={`element-${element.type}`}>
+          {diagramElements.map(element => (
+            <div 
+              key={element.id}
+              className={`element-${element.type}`}
+              onClick={() => handleElementClick(element.id)}
+            >
               <strong>{element.type}</strong>: {element.content}
+              {element.children && element.children.length > 0 && (
+                <div className="children-container">
+                  {element.children.map(child => (
+                    <div key={child.id} className={`element-${child.type}`}>
+                      <strong>{child.type}</strong>: {child.content}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -75,3 +95,5 @@ export const DiagramCanvas: React.FC = () => {
     </div>
   );
 };
+
+export default DiagramCanvas;

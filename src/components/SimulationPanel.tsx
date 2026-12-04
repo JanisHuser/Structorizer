@@ -1,26 +1,86 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-/**
- * Handles algorithm execution simulation
- */
-export const SimulationPanel: React.FC = () => {
-  // Mock simulation - in later sprints this will be connected to actual service
+interface SimulationPanelProps {
+  onRun?: () => void;
+  onPause?: () => void;
+  onResume?: () => void;
+  onStep?: () => void;
+  onReset?: () => void;
+}
+
+export const SimulationPanel: React.FC<SimulationPanelProps> = ({ 
+  onRun, 
+  onPause, 
+  onResume, 
+  onStep, 
+  onReset 
+}) => {
+  const [isRunning, setIsRunning] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [variables, setVariables] = useState<{[key: string]: any}>({});
+
+  const handleRun = () => {
+    setIsRunning(true);
+    if (onRun) onRun();
+  };
+
+  const handlePause = () => {
+    setIsRunning(false);
+    if (onPause) onPause();
+  };
+
+  const handleResume = () => {
+    setIsRunning(true);
+    if (onResume) onResume();
+  };
+
+  const handleStep = () => {
+    if (onStep) onStep();
+    setCurrentStep(prev => prev + 1);
+  };
+
+  const handleReset = () => {
+    setIsRunning(false);
+    setCurrentStep(0);
+    setVariables({});
+    if (onReset) onReset();
+  };
+
   return (
     <div className="simulation-panel">
       <h2>Simulation</h2>
-      <p>Algorithm execution simulation:</p>
+      
       <div className="simulation-controls">
-        <button>Run</button>
-        <button>Pause</button>
-        <button>Step</button>
-        <button>Reset</button>
+        <button onClick={handleRun} disabled={isRunning}>
+          Run
+        </button>
+        <button onClick={handlePause} disabled={!isRunning}>
+          Pause
+        </button>
+        <button onClick={handleResume} disabled={isRunning}>
+          Resume
+        </button>
+        <button onClick={handleStep}>
+          Step
+        </button>
+        <button onClick={handleReset}>
+          Reset
+        </button>
       </div>
-      <div className="simulation-output">
-        <h3>Variables:</h3>
-        <p>Variable tracking will appear here during simulation</p>
-        <h3>Execution Steps:</h3>
-        <p>Simulation steps will be shown here</p>
+
+      <div className="simulation-info">
+        <p>Current Step: {currentStep}</p>
+        <div className="variables-display">
+          <h3>Variables</h3>
+          <pre>
+            {Object.keys(variables).length > 0 
+              ? JSON.stringify(variables, null, 2) 
+              : 'No variables tracked yet'}
+          </pre>
+        </div>
       </div>
     </div>
   );
 };
+
+export default SimulationPanel;

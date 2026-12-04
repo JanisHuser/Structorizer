@@ -1,27 +1,30 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 
-const LanguageSelector: React.FC = () => {
-  const { i18n } = useTranslation();
+interface LanguageSelectorProps {
+  currentLanguage: string;
+  onLanguageChange: (language: string) => void;
+  languages: string[];
+}
 
-  const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
-  };
-
+export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ 
+  currentLanguage, 
+  onLanguageChange,
+  languages
+}) => {
   return (
     <div className="language-selector">
-      <button onClick={() => changeLanguage('en')} className={i18n.language === 'en' ? 'active' : ''}>
-        English
-      </button>
-      <button onClick={() => changeLanguage('de')} className={i18n.language === 'de' ? 'active' : ''}>
-        Deutsch
-      </button>
-      <button onClick={() => changeLanguage('fr')} className={i18n.language === 'fr' ? 'active' : ''}>
-        Français
-      </button>
-      <button onClick={() => changeLanguage('it')} className={i18n.language === 'it' ? 'active' : ''}>
-        Italiano
-      </button>
+      <label htmlFor="language-select">Select Language:</label>
+      <select 
+        id="language-select"
+        value={currentLanguage}
+        onChange={(e) => onLanguageChange(e.target.value)}
+      >
+        {languages.map((lang) => (
+          <option key={lang} value={lang}>
+            {lang.charAt(0).toUpperCase() + lang.slice(1)}
+          </option>
+        ))}
+      </select>
     </div>
   );
 };

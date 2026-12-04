@@ -1,32 +1,55 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-/**
- * Shows generated code in Java and Python
- */
-export const CodeView: React.FC = () => {
-  // Mock code generation - in later sprints this will be connected to actual service
-  const javaCode = `public class MyAlgorithm {
-    public static void main(String[] args) {
-        // Generated Java code
-        System.out.println("Hello World");
+interface CodeViewProps {
+  javaCode?: string;
+  pythonCode?: string;
+  language?: 'java' | 'python';
+}
+
+export const CodeView: React.FC<CodeViewProps> = ({ 
+  javaCode = '', 
+  pythonCode = '', 
+  language = 'java' 
+}) => {
+  const [selectedLanguage, setSelectedLanguage] = useState<'java' | 'python'>(language);
+
+  const handleLanguageChange = (lang: 'java' | 'python') => {
+    setSelectedLanguage(lang);
+  };
+
+  const getCodeContent = () => {
+    if (selectedLanguage === 'java') {
+      return javaCode || '// Java code will appear here';
+    } else {
+      return pythonCode || '# Python code will appear here';
     }
-}`;
-
-  const pythonCode = `def my_algorithm():
-    # Generated Python code
-    print("Hello World")
-
-my_algorithm()`;
+  };
 
   return (
     <div className="code-view">
-      <h2>Generated Code</h2>
-      <div className="code-panel">
-        <h3>Java Code:</h3>
-        <pre>{javaCode}</pre>
-        <h3>Python Code:</h3>
-        <pre>{pythonCode}</pre>
+      <div className="code-header">
+        <h2>Generated Code</h2>
+        <div className="language-selector">
+          <button 
+            className={selectedLanguage === 'java' ? 'active' : ''}
+            onClick={() => handleLanguageChange('java')}
+          >
+            Java
+          </button>
+          <button 
+            className={selectedLanguage === 'python' ? 'active' : ''}
+            onClick={() => handleLanguageChange('python')}
+          >
+            Python
+          </button>
+        </div>
       </div>
+      
+      <pre className="code-content">
+        {getCodeContent()}
+      </pre>
     </div>
   );
 };
+
+export default CodeView;

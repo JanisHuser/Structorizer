@@ -1,10 +1,11 @@
 import React from 'react';
 
-/**
- * Displays available elements for dragging to canvas
- */
-export const ElementPalette: React.FC = () => {
-  // Element types that can be dragged to the canvas
+interface ElementPaletteProps {
+  onElementDragStart?: (elementType: string) => void;
+}
+
+export const ElementPalette: React.FC<ElementPaletteProps> = ({ onElementDragStart }) => {
+  // Element types available in the palette
   const elementTypes = [
     { type: 'instruction', label: 'Instruction' },
     { type: 'if', label: 'If Statement' },
@@ -15,27 +16,30 @@ export const ElementPalette: React.FC = () => {
     { type: 'call', label: 'Function Call' }
   ];
 
-  // Handle drag start event
   const handleDragStart = (e: React.DragEvent, elementType: string) => {
     e.dataTransfer.setData('elementType', elementType);
+    if (onElementDragStart) {
+      onElementDragStart(elementType);
+    }
   };
 
   return (
     <div className="element-palette">
       <h2>Element Palette</h2>
-      <p>Drag elements to the canvas:</p>
-      <ul>
+      <div className="palette-elements">
         {elementTypes.map((element) => (
-          <li 
+          <div
             key={element.type}
+            className={`palette-element element-${element.type}`}
             draggable
             onDragStart={(e) => handleDragStart(e, element.type)}
-            className="palette-element"
           >
             {element.label}
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };
+
+export default ElementPalette;
