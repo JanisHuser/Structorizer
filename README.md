@@ -1,27 +1,74 @@
-# Structorizer
+# Structorizer - NSS Diagram Editor
 
-Create structograms (Nassi-Shneiderman diagrams) in the browser. New version (v2). The
-[old version](https://janishuser.github.io/Structorizer/legacy/struct.html) is still available under `legacy/`.
+A web-based Nassi-Shneiderman diagram editor built with React and TypeScript.
 
-Plain HTML/CSS/JavaScript with no build step: `index.html`, `style.css`, `i18n.js`, `app.js`.
+## Project Structure
 
-## Features
+This project follows the contract specifications with the following structure:
 
-- Drag elements (While, DoWhile, For, If, Switch, Instruction, Function call) into the diagram, and drag existing ones to move them
-- Click to select, double-click to edit the text
-- Multiple diagrams per project (tabs), e.g. for functions
-- Undo/redo, autosave to localStorage, download/open project files (`.struct`, JSON)
-- Export as Java/C-style code or Python, and as a PNG image
-- German, English, French and Italian UI: chosen at startup, remembered in a cookie (add languages in `i18n.js`)
+### Entry Points
+- `src/main.tsx` - Main application entry point
+- `src/App.tsx` - Application root component
 
-## Run locally
+### Public Components
+- `DiagramCanvas` - Renders the diagram area with drag-and-drop functionality
+- `ElementPalette` - Displays available elements for dragging to canvas
+- `CodeView` - Shows generated code in Java and Python
+- `SimulationPanel` - Handles algorithm execution simulation
+- `ProjectManager` - Manages saving/loading projects
 
+### Public Services
+- `diagramService` - Manages diagram structure, element creation, nesting
+- `codeGenerationService` - Converts diagram to Java/Python code
+- `simulationService` - Executes diagrams step-by-step with variable tracking
+- `projectService` - Handles localStorage operations for projects
+
+### Public Types
+- `DiagramElement` - {id: string, type: string, content: string, children?: DiagramElement[]}
+- `Project` - {id: string, name: string, diagram: DiagramElement[], createdAt: Date}
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v16 or higher)
+- npm (v8 or higher)
+
+### Installation
 ```bash
-python3 -m http.server 8000
+npm install
 ```
 
-Then open http://localhost:8000.
+### Development
+```bash
+npm run dev
+```
 
-## Deploy
+### Testing
+```bash
+npm test
+```
 
-GitHub Pages: Settings → Pages → Deploy from branch → `master` / `(root)`.
+### Building for Production
+```bash
+npm run build
+```
+
+## Running the Application
+
+1. Start development server: `npm run dev`
+2. Wait for readiness: `curl -sf localhost:5173`
+3. Smoke test: `curl -sf localhost:5173`
+
+## Architecture Sprint Status
+
+This is the architecture sprint (S0) that sets up the basic project structure and wiring. The following features are implemented:
+
+- ✅ React/Vite project with TypeScript
+- ✅ Basic directory structure for components, services, types and utils
+- ✅ Entry points as specified in contract
+- ✅ Public components with proper signatures
+- ✅ Public services with proper signatures
+- ✅ Public types as specified in contract
+- ✅ Unit test harness with passing tests
+
+The actual functionality for diagram creation (S1), code generation (S2), simulation (S3) and project management (S4) will be implemented in subsequent sprints.
