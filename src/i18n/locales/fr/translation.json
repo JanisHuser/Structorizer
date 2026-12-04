@@ -1,0 +1,40 @@
+{
+  "app": {
+    "title": "Structorizer - Éditeur de diagrammes NSS",
+    "diagram": "Diagramme",
+    "code": "Code",
+    "simulation": "Simulation",
+    "projects": "Projets",
+    "language": "Langue"
+  },
+  "elements": {
+    "while": "Boucle While",
+    "doWhile": "Boucle Do-While",
+    "for": "Boucle For",
+    "if": "Instruction If",
+    "switch": "Instruction Switch",
+    "instruction": "Instruction",
+    "call": "Appel"
+  },
+  "palette": {
+    "elements": "Éléments"
+  },
+  "canvas": {
+    "dropHere": "Déposer les éléments ici"
+  },
+  "codeView": {
+    "java": "Java",
+    "python": "Python"
+  },
+  "simulation": {
+    "start": "Démarrer la simulation",
+    "step": "Étape",
+    "reset": "Réinitialiser"
+  },
+  "projectManager": {
+    "newProject": "Nouveau projet",
+    "openProject": "Ouvrir un projet",
+    "saveProject": "Sauvegarder le projet",
+    "export": "Exporter"
+  }
+}

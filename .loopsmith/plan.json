@@ -137,7 +137,7 @@
         "REQ-4"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T2",
@@ -150,7 +150,7 @@
         "REQ-4"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T3",
@@ -160,7 +160,7 @@
         "REQ-7"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T4",
@@ -170,7 +170,7 @@
         "REQ-13"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T5",
@@ -180,7 +180,7 @@
         "REQ-14"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T6",
@@ -190,7 +190,7 @@
         "REQ-10"
       ],
       "sprint": "S0",
-      "done": false
+      "done": true
     },
     {
       "id": "T7",

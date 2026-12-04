@@ -1,0 +1,46 @@
+.diagram-canvas {
+  border: 1px solid #ccc;
+  min-height: 400px;
+  padding: 20px;
+  position: relative;
+  background-color: white;
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.export-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.export-button:hover {
+  background-color: #0056b3;
+}
+
+.empty-canvas {
+  text-align: center;
+  color: #666;
+  padding: 40px;
+}
+
+.diagram-elements {
+  margin-top: 20px;
+}
+
+.element-while, .element-doWhile, .element-for, .element-if, .element-switch, .element-instruction, .element-call {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}

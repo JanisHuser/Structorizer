@@ -1,27 +1,67 @@
-# Structorizer
+# Structorizer - NSS Diagram Editor
 
-Create structograms (Nassi-Shneiderman diagrams) in the browser. New version (v2). The
-[old version](https://janishuser.github.io/Structorizer/legacy/struct.html) is still available under `legacy/`.
+A web-based Nassi-Shneiderman diagram editor with drag-and-drop functionality, code generation, and algorithm simulation.
 
-Plain HTML/CSS/JavaScript with no build step: `index.html`, `style.css`, `i18n.js`, `app.js`.
+## Features Implemented (Architecture Sprint)
 
-## Features
+This is the initial architecture sprint (S0) that implements the core foundational services and structure:
 
-- Drag elements (While, DoWhile, For, If, Switch, Instruction, Function call) into the diagram, and drag existing ones to move them
-- Click to select, double-click to edit the text
-- Multiple diagrams per project (tabs), e.g. for functions
-- Undo/redo, autosave to localStorage, download/open project files (`.struct`, JSON)
-- Export as Java/C-style code or Python, and as a PNG image
-- German, English, French and Italian UI: chosen at startup, remembered in a cookie (add languages in `i18n.js`)
+### Core Services
+- **diagramService**: Manages diagram structure, element creation, and nesting
+- **codeGenerationService**: Converts diagram to Java/Python code (stub implementation)
+- **simulationService**: Handles algorithm execution simulation (stub implementation)
+- **projectService**: Manages localStorage operations for projects (stub implementation)
+- **undoRedoService**: Implements undo/redo functionality for diagram editing (stub implementation)
+- **exportService**: Handles diagram export functionality (stub implementation)
 
-## Run locally
+### Public Components
+- **DiagramCanvas**: Renders the diagram area with drag-and-drop functionality
+- **ElementPalette**: Displays available elements for dragging to canvas
+- **CodeView**: Shows generated code in Java and Python
+- **SimulationPanel**: Handles algorithm execution simulation
+- **ProjectManager**: Manages saving/loading projects
+- **LanguageSelector**: Handles multi-language support
+
+### Data Types
+- **DiagramElement**: {id: string, type: string, content: string, children?: DiagramElement[]}
+- **Project**: {id: string, name: string, diagram: DiagramElement[], createdAt: Date}
+
+## Architecture
+
+The application follows a clean architecture with:
+- Services layer for business logic
+- Components layer for UI elements
+- Types definitions for data structures
+- Internationalization support
+
+## Running the Application
 
 ```bash
-python3 -m http.server 8000
+# Install dependencies
+npm install
+
+# Build the project
+npm run build
+
+# Start development server
+npm run dev
+
+# Run tests
+npm test
 ```
 
-Then open http://localhost:8000.
+## Development Guidelines
 
-## Deploy
+- One responsibility per module; split files that do several unrelated things.
+- Configuration in one place, read from the environment; no hard-coded secrets or URLs.
+- No business logic in routes, controllers or UI components: they call services.
+- Unit tests mirror the source layout (src/pkg/x.py -> tests/unit/test_x.py).
 
-GitHub Pages: Settings → Pages → Deploy from branch → `master` / `(root)`.
+## Requirements Coverage
+
+This sprint implements the core architecture needed for all requirements:
+- REQ-1: Create NS diagrams visually (core structure)
+- REQ-2: Generate code from diagrams (core service)
+- REQ-3: Simulate algorithm execution (core service)
+- REQ-4: Save and load projects (core service)
+- All non-functional requirements (architecture foundation)
