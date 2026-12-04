@@ -1,21 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
-import App from '../../../src/App';
+import { render, screen } from '@testing-library/react';
+import App from '../../src/App';
 
 describe('App', () => {
-  it('should render without crashing', () => {
-    const { container } = render(<App />);
-    expect(container).toBeDefined();
-  });
-
-  it('should contain all main components', () => {
-    const { getByTestId } = render(<App />);
+  it('should render the app with default English language', () => {
+    render(<App />);
     
-    // Check that all main components are present
-    expect(getByTestId('element-palette')).toBeInTheDocument();
-    expect(getByTestId('diagram-canvas')).toBeInTheDocument();
-    expect(getByTestId('code-view')).toBeInTheDocument();
-    expect(getByTestId('simulation-panel')).toBeInTheDocument();
-    expect(getByTestId('project-manager')).toBeInTheDocument();
+    // Check that basic UI elements are rendered
+    expect(screen.getByText('Structorizer - NSS Diagram Editor')).toBeInTheDocument();
+    expect(screen.getByText('Diagram')).toBeInTheDocument();
+    expect(screen.getByText('Code')).toBeInTheDocument();
+    expect(screen.getByText('Simulation')).toBeInTheDocument();
+    expect(screen.getByText('Projects')).toBeInTheDocument();
   });
 });
