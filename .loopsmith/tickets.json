@@ -1,0 +1,319 @@
+[
+  {
+    "id": "TKT-1",
+    "sprint": "S0",
+    "type": "chore",
+    "title": "Setup React/Vite project structure with TypeScript",
+    "description": "Initialize a new React/Vite project with TypeScript support, configure ESLint and Prettier, set up testing framework (Jest/React Testing Library), and create the basic file layout as defined in the structure.",
+    "acceptance": [
+      "Project initialized with Vite + React + TypeScript",
+      "ESLint and Prettier configured properly",
+      "Jest/React Testing Library set up",
+      "Basic file layout created including src/components, src/services, src/types, src/utils, src/i18n directories",
+      "All dependencies from package.json are installed"
+    ],
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-3",
+      "REQ-4"
+    ],
+    "story": "",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408146.9,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-2",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Create main application layout and routing",
+    "description": "Implement the main App component with navigation between diagram editor, code view, simulation panel, and project manager. Set up basic layout using CSS modules or Tailwind CSS for responsive design.",
+    "acceptance": [
+      "Main App component created with proper routing",
+      "Navigation between diagram editor, code view, simulation panel, and project manager",
+      "Responsive layout implemented using CSS modules or Tailwind CSS",
+      "All required components (DiagramCanvas, ElementPalette, CodeView, SimulationPanel, ProjectManager) are defined",
+      "Basic UI structure matches the contract specifications"
+    ],
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-3",
+      "REQ-4"
+    ],
+    "story": "",
+    "depends_on": [
+      "TKT-1"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408164.2,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-3",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Add multi-language support (i18n)",
+    "description": "Implement internationalization using react-i18next or similar library, add language selector, and provide translations for English, German, French, and Italian.",
+    "acceptance": [
+      "i18next library integrated into the project",
+      "Language selector component implemented",
+      "Translations provided for English, German, French, and Italian",
+      "Default language is English",
+      "Language preference is saved between sessions",
+      "UI elements are properly translated based on selected language"
+    ],
+    "requirements": [
+      "REQ-7"
+    ],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408172.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-4",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Add export functionality as PNG image",
+    "description": "Implement diagram export to PNG using html2canvas or similar library, ensuring quality and layout preservation during export.",
+    "acceptance": [
+      "Diagram can be exported as PNG image",
+      "Exported image maintains diagram quality and layout",
+      "Export functionality works for diagrams of various sizes",
+      "Exported images are saved in user's download folder",
+      "User can trigger export from UI"
+    ],
+    "requirements": [
+      "REQ-13"
+    ],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408183.5,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-5",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Add undo/redo functionality",
+    "description": "Implement undo/redo stack for diagram editing operations, ensuring state is preserved during save/load operations.",
+    "acceptance": [
+      "Undo/redo functionality implemented for diagram editing operations",
+      "User can undo last 50 editing actions",
+      "User can redo previously undone actions",
+      "Undo/redo works across all diagram elements and modifications",
+      "Undo/redo state is preserved during save/load operations"
+    ],
+    "requirements": [
+      "REQ-14"
+    ],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408191.1,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-6",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Add performance optimizations and testing",
+    "description": "Implement performance optimizations for drag-and-drop, code generation, and simulation. Add comprehensive unit tests for all components and services.",
+    "acceptance": [
+      "Performance optimizations implemented for drag-and-drop, code generation, and simulation",
+      "Comprehensive unit tests added for all components and services",
+      "All existing tests pass",
+      "Performance meets requirements (less than 100ms delay for diagram creation, <500ms for code generation)",
+      "Testing framework properly configured with Jest/React Testing Library"
+    ],
+    "requirements": [
+      "REQ-10"
+    ],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408199.5,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-7",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Implement core architecture and foundational services",
+    "description": "Create foundational services (diagramService, codeGenerationService, simulationService, projectService) and core types (DiagramElement, Project) as defined in the contract.",
+    "acceptance": [
+      "diagramService implemented with functions for managing diagram structure, element creation, nesting",
+      "codeGenerationService implemented with functions for converting diagrams to Java/Python code",
+      "simulationService implemented with functions for executing diagrams step-by-step with variable tracking",
+      "projectService implemented with functions for handling localStorage operations for projects",
+      "DiagramElement type defined and used consistently throughout the application",
+      "Project type defined and used consistently throughout the application",
+      "All services are properly integrated into the main application flow"
+    ],
+    "requirements": [],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-6",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408213.9,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-8",
+    "sprint": "S0",
+    "type": "task",
+    "title": "Implement core UI components",
+    "description": "Create all public components as defined in the contract: DiagramCanvas, ElementPalette, CodeView, SimulationPanel, ProjectManager.",
+    "acceptance": [
+      "DiagramCanvas component created with drag-and-drop functionality",
+      "ElementPalette component displaying available elements for dragging to canvas",
+      "CodeView component showing generated code in Java and Python",
+      "SimulationPanel component handling algorithm execution simulation",
+      "ProjectManager component managing saving/loading projects",
+      "All components are properly integrated into the main application layout",
+      "Components follow the UI structure defined in the contract"
+    ],
+    "requirements": [],
+    "story": "",
+    "depends_on": [
+      "TKT-2"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-6",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796408229.1,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  }
+]
