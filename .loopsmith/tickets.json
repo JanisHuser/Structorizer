@@ -611,5 +611,40 @@
         "note": "implementation package to QA"
       }
     ]
+  },
+  {
+    "id": "TKT-9",
+    "sprint": "S0",
+    "type": "bug",
+    "title": "the tests gate fails QA",
+    "description": "The project's own unit tests FAIL verification (the test gate).\n\ntests: FAIL (`npm test` exit 1, coverage 100.0%)\nm\u001b[39m\n   \u001b[31m\u276f\u001b[39m App \u001b[2m(1)\u001b[22m\n\u001b[31m     \u001b[31m\u00d7\u001b[31m should render without crashing\u001b[39m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[31m\u276f\u001b[39m tests/unit/i18n/app-i18n.test.tsx \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n \u001b[31m\u276f\u001b[39m tests/unit/services/exportService.test.ts \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n \u001b[31m\u276f\u001b[39m tests/unit/services/integration.test.ts \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n \u001b[31m\u276f\u001b[39m tests/unit/services/undoRedoService.test.ts \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n \u001b[32m\u2713\u001b[39m tests/unit/i18n.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/index.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/codeGenerationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 5\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/projectService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/diagramService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/app.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/simulationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Failed Suites 6 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Unhandled Error \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\u001b[31m\u001b[1mTypeError\u001b[22m: Map.groupBy is not a function or its return value is not iterable\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m formatErrorAttempts node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9404:17\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m DefaultReporter.printTaskErrors node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9378:26\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m DefaultReporter.printErrorsSummary node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9270:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m DefaultReporter.reportSummary node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m8908:8\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m DefaultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m8642:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m DefaultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m\n\n\n\n\n\n\nFix the code (not the tests), then call run_tests until they pass.",
+    "acceptance": [],
+    "requirements": [],
+    "story": "",
+    "depends_on": [],
+    "status": "ready",
+    "key": "gate:tests",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "qa",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796411440.4,
+        "status": "backlog",
+        "by": "qa",
+        "note": "created"
+      },
+      {
+        "t": 1796411440.4,
+        "status": "ready",
+        "by": "qa",
+        "note": "defect found in QA round 1"
+      }
+    ]
   }
 ]

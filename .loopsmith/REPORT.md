@@ -1,0 +1,61 @@
+# Verification report — Structorizer
+
+Iteration 0 · status **verifying**
+
+| Req | Title | Check | Review | Result |
+|---|---|---|---|---|
+| REQ-1 | Create NS diagrams visually | — | — | ⏳ |
+| REQ-2 | Generate code from diagrams | — | — | ⏳ |
+| REQ-3 | Simulate algorithm execution | — | — | ⏳ |
+| REQ-4 | Save and load projects | — | — | ⏳ |
+| REQ-5 | Browser Compatibility | — | — | ⏳ |
+| REQ-6 | Client-Side Only Operation | — | — | ⏳ |
+| REQ-7 | Multi-Language Support | — | — | ⏳ |
+| REQ-8 | Code Generation Quality | — | — | ⏳ |
+| REQ-9 | Simulation Accuracy | — | — | ⏳ |
+| REQ-10 | Performance Requirements | — | — | ⏳ |
+| REQ-11 | Data Persistence | — | — | ⏳ |
+| REQ-12 | Security Requirements | — | — | ⏳ |
+| REQ-13 | Export Functionality | — | — | ⏳ |
+| REQ-14 | Undo/Redo Functionality | — | — | ⏳ |
+
+## Sprints
+
+- ▶ S0 Architecture: Walking skeleton of Structorizer with core components and structure
+- ⬜ S1 Core diagram creation functionality with drag-and-drop elements (US-1)
+- ⬜ S2 Code generation from diagrams in Java and Python (US-2)
+- ⬜ S3 Algorithm simulation with execution tracking (US-3)
+- ⬜ S4 Project persistence and management (US-4)
+
+## Gates
+
+| Gate | Result | Detail |
+|---|---|---|
+| tests | ❌ fail | `npm test` · coverage 100.0% |
+| run | ✅ pass | started, ready, smoke passed |
+| structure | ✅ pass | gate report · 0 new / 6 violations |
+| quality | ✅ pass | gate report · 0 new / 1130 findings |
+
+### Quality goals
+
+| Goal | Target | Actual | |
+|---|---|---|---|
+| Lint + format errors | <= 0 | 0 | ✅  |
+| Type errors | 0 | 0 | ✅  |
+| Functions over complexity | 0 (max 10) | 0 | ✅  |
+| Functions too long | 0 (max 60 lines) | 0 | ✅  |
+| Files too long | 0 (max 500 lines) | 0 | ✅  |
+| Test coverage | >= 70% | 100.0 | ✅  |
+| Duplicated code | <= 3% | 2.6 | ✅  |
+| Security findings (medium+) | 0 | 0 | ✅  |
+| Committed secrets | 0 | 0 | ✅  |
+| Suppression comments | <= 5 | 1 | ✅  |
+
+## History
+
+- iteration 0: 0 passed, failing: none
+
+## Token usage
+
+422 LLM calls · 4'018'544 prompt + 60'950 completion tokens · 73.5 min · est. cost 0.1102 CHF
+
