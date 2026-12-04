@@ -6,6 +6,7 @@ import { SimulationPanel } from './components/SimulationPanel';
 import { ProjectManager } from './components/ProjectManager';
 import './App.css';
 import { useTranslation } from 'react-i18next';
+import { undoRedoService } from './services/undoRedoService';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'diagram' | 'code' | 'simulation' | 'project'>('diagram');
@@ -54,6 +55,24 @@ export const App: React.FC = () => {
           >
             {t('app.projects')}
           </button>
+          
+          {/* Undo/Redo Controls */}
+          <div className="undo-redo-controls">
+            <button 
+              disabled={!undoRedoService.canUndo()}
+              onClick={() => undoRedoService.undo()}
+              title={t('app.undo')}
+            >
+              ↶ {t('app.undo')}
+            </button>
+            <button 
+              disabled={!undoRedoService.canRedo()}
+              onClick={() => undoRedoService.redo()}
+              title={t('app.redo')}
+            >
+              ↷ {t('app.redo')}
+            </button>
+          </div>
           
           {/* Language Selector */}
           <div className="language-selector">

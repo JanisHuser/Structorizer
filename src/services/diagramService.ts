@@ -1,7 +1,12 @@
 /**
  * Service for managing diagram structure, element creation, nesting
  */
+import { undoRedoService } from './undoRedoService';
+
 export class DiagramService {
+  private diagram: DiagramElement[] = [];
+  private undoRedoService = undoRedoService;
+
   /**
    * Creates a new diagram element
    */
@@ -24,6 +29,28 @@ export class DiagramService {
   removeElement(elementId: string): Promise<void> {
     // Not implemented yet (S1)
     throw new Error('Not implemented yet (S1)');
+  }
+
+  /**
+   * Updates an element's content
+   */
+  updateElementContent(elementId: string, newContent: string): Promise<void> {
+    // Not implemented yet (S1)
+    throw new Error('Not implemented yet (S1)');
+  }
+
+  /**
+   * Gets the current diagram
+   */
+  getDiagram(): DiagramElement[] {
+    return this.diagram;
+  }
+
+  /**
+   * Sets the diagram
+   */
+  setDiagram(diagram: DiagramElement[]): void {
+    this.diagram = diagram;
   }
 }
 
