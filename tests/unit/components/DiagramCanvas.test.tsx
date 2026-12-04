@@ -1,15 +1,17 @@
-import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
-import { DiagramCanvas } from '../../../src/components/DiagramCanvas';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { DiagramCanvas } from '../../src/components/DiagramCanvas';
 
 describe('DiagramCanvas', () => {
-  it('should render without crashing', () => {
-    const { container } = render(<DiagramCanvas />);
-    expect(container).toBeDefined();
+  it('renders without crashing', () => {
+    render(<DiagramCanvas />);
+    expect(screen.getByText('Diagram Canvas')).toBeInTheDocument();
   });
 
-  it('should display canvas content', () => {
-    const { getByText } = render(<DiagramCanvas />);
-    expect(getByText('Diagram Canvas')).toBeInTheDocument();
+  it('contains an export button', () => {
+    render(<DiagramCanvas />);
+    const exportButton = screen.getByRole('button', { name: 'Export as PNG' });
+    expect(exportButton).toBeInTheDocument();
   });
 });
