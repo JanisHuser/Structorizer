@@ -5,9 +5,10 @@
 # User stories
 
 ## US-1: Create NS diagrams visually
-*must · ? points · needs clarification*
+*must · 3 points · ready*
 
-US-1 Create NS diagrams visually: As a As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way.
+US-1 Create NS diagrams visually: As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way.
+  As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way.
   Requirements: REQ-1
   Edge cases:
     - Elements should be draggable from the palette to the diagram area
@@ -15,9 +16,10 @@ US-1 Create NS diagrams visually: As a As a user, I want to create Nassi-Shneide
     - Diagram should support nesting of elements
 
 ## US-2: Generate code from diagrams
-*must · ? points · needs clarification*
+*must · 5 points · ready*
 
-US-2 Generate code from diagrams: As a As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages.
+US-2 Generate code from diagrams: As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages.
+  As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages.
   Requirements: REQ-2
   Edge cases:
     - Code generation should support all element types used in diagrams
@@ -25,9 +27,10 @@ US-2 Generate code from diagrams: As a As a user, I want to export generated cod
     - Different programming languages should be supported
 
 ## US-3: Simulate algorithm execution
-*must · ? points · needs clarification*
+*must · 8 points · ready*
 
-US-3 Simulate algorithm execution: As a As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them.
+US-3 Simulate algorithm execution: As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them.
+  As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them.
   Requirements: REQ-3
   Edge cases:
     - Simulation should handle input/output operations
@@ -35,9 +38,10 @@ US-3 Simulate algorithm execution: As a As a user, I want to run and step throug
     - User should be able to pause, resume, and step through execution
 
 ## US-4: Save and load projects
-*must · ? points · needs clarification*
+*must · 3 points · ready*
 
-US-4 Save and load projects: As a As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page.
+US-4 Save and load projects: As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page.
+  As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page.
   Requirements: REQ-4
   Edge cases:
     - Projects should be stored in browser's local storage
@@ -49,7 +53,7 @@ US-4 Save and load projects: As a As a user, I want to save my diagram projects 
 ## REQ-1: Create NS diagrams visually
 *functional · must · automated · ⏳ not verified*
 
-
+Users can create Nassi-Shneiderman diagrams using drag-and-drop elements from a palette to the diagram canvas.
 
 Part of: US-1
 
@@ -62,12 +66,12 @@ Part of: US-1
 ## REQ-2: Generate code from diagrams
 *functional · must · automated · ⏳ not verified*
 
-
+Users can export generated code in Java and Python from their diagrams.
 
 Part of: US-2
 
 **Acceptance criteria**
-- User can select "Generate Code" option from menu
+- User can select 'Generate Code' option from menu
 - Java code is generated and displayed in a code view panel
 - Python code is generated and displayed in a code view panel
 - Generated code matches the structure of the diagram elements
@@ -76,12 +80,12 @@ Part of: US-2
 ## REQ-3: Simulate algorithm execution
 *functional · must · automated · ⏳ not verified*
 
-
+Users can run and step through diagrams to see how they execute with variable tracking.
 
 Part of: US-3
 
 **Acceptance criteria**
-- User can click "Run" button to start simulation
+- User can click 'Run' button to start simulation
 - Execution steps through diagram elements one by one
 - Variables are displayed and updated during execution
 - User can pause/resume execution at any point
@@ -91,12 +95,12 @@ Part of: US-3
 ## REQ-4: Save and load projects
 *functional · must · automated · ⏳ not verified*
 
-
+Users can save diagram projects locally and load them later.
 
 Part of: US-4
 
 **Acceptance criteria**
-- User can save current project using "Save" button
+- User can save current project using 'Save' button
 - Project is stored in browser's localStorage
 - User can load previously saved projects from menu
 - Loaded projects maintain all diagram elements and structure
@@ -182,7 +186,7 @@ User projects must be reliably stored and retrieved from browser storage.
 - User can have multiple projects simultaneously
 
 ## REQ-12: Security Requirements
-*non-functional · must · automated · ⏳ not verified*
+*non-functional · must · review · ⏳ not verified*
 
 The application must not expose user data or allow malicious code execution.
 

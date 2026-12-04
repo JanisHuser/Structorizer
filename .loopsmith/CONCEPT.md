@@ -28,3 +28,12 @@ Open questions:
 - Should there be support for more advanced programming constructs like exception handling?
 - What level of simulation accuracy is needed (e.g., how closely should it match real execution)?
 - Are there specific educational use cases that need to be addressed?
+- How should the undo/redo functionality handle complex nested structures?
+- Should users be able to import existing diagrams or code?
+- What are the expected diagram complexity limits for performance requirements?
+Decisions:
+- Support basic control structures like loops (while, for, do-while) and conditionals (if, switch)
+- Code generation should include comprehensive formatting with comments and proper variable declarations
+- Simulation should provide realistic execution behavior matching real programming language execution
+- Focus on basic structures for educational purposes rather than advanced constructs like exception handling
+- Emphasis on step-by-step execution with variable tracking for learning purposes

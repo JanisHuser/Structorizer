@@ -4,127 +4,139 @@
   "notes": [],
   "stories": [
     {
-      "id": "US-1",
+      "title": "Create NS diagrams visually",
       "story": {
-        "as_a": "As a user",
+        "as_a": "user",
         "i_want": "to create Nassi-Shneiderman diagrams using drag-and-drop elements",
         "so_that": "I can design algorithms in a visual, structured way"
       },
-      "title": "Create NS diagrams visually",
+      "description": "As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way.",
+      "requirements": [
+        "REQ-1"
+      ],
       "edge_cases": [
         "Elements should be draggable from the palette to the diagram area",
         "Different element types (loops, decisions, instructions) should be available",
         "Diagram should support nesting of elements"
       ],
-      "requirements": [
-        "REQ-1"
-      ],
-      "description": "",
-      "dod": [],
       "depends_on": [],
       "priority": "must",
-      "complexity": null,
-      "scores": {},
-      "score": null,
-      "missing": [
-        "complexity",
-        "clarity score"
-      ],
-      "ready": false
+      "complexity": 3,
+      "scores": {
+        "clarity": 5,
+        "business_value": 4,
+        "user_impact": 5,
+        "risk": 2,
+        "complexity": 3
+      },
+      "dod": [],
+      "id": "US-1",
+      "score": 22.0,
+      "missing": [],
+      "ready": true
     },
     {
-      "id": "US-2",
+      "title": "Generate code from diagrams",
       "story": {
-        "as_a": "As a user",
+        "as_a": "user",
         "i_want": "to export generated code in Java and Python from my diagrams",
         "so_that": "I can implement my algorithms in actual programming languages"
       },
-      "title": "Generate code from diagrams",
+      "description": "As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages.",
+      "requirements": [
+        "REQ-2"
+      ],
       "edge_cases": [
         "Code generation should support all element types used in diagrams",
         "Generated code should be syntactically correct",
         "Different programming languages should be supported"
       ],
-      "requirements": [
-        "REQ-2"
-      ],
-      "description": "",
-      "dod": [],
       "depends_on": [],
       "priority": "must",
-      "complexity": null,
-      "scores": {},
-      "score": null,
-      "missing": [
-        "complexity",
-        "clarity score"
-      ],
-      "ready": false
+      "complexity": 5,
+      "scores": {
+        "clarity": 5,
+        "business_value": 5,
+        "user_impact": 5,
+        "risk": 3,
+        "complexity": 4
+      },
+      "dod": [],
+      "id": "US-2",
+      "score": 23.0,
+      "missing": [],
+      "ready": true
     },
     {
-      "id": "US-3",
+      "title": "Simulate algorithm execution",
       "story": {
-        "as_a": "As a user",
+        "as_a": "user",
         "i_want": "to run and step through my diagrams to see how they execute",
         "so_that": "I can understand the flow of my algorithms and debug them"
       },
-      "title": "Simulate algorithm execution",
+      "description": "As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them.",
+      "requirements": [
+        "REQ-3"
+      ],
       "edge_cases": [
         "Simulation should handle input/output operations",
         "Variables should be tracked during execution",
         "User should be able to pause, resume, and step through execution"
       ],
-      "requirements": [
-        "REQ-3"
-      ],
-      "description": "",
-      "dod": [],
       "depends_on": [],
       "priority": "must",
-      "complexity": null,
-      "scores": {},
-      "score": null,
-      "missing": [
-        "complexity",
-        "clarity score"
-      ],
-      "ready": false
+      "complexity": 8,
+      "scores": {
+        "clarity": 5,
+        "business_value": 5,
+        "user_impact": 5,
+        "risk": 4,
+        "complexity": 5
+      },
+      "dod": [],
+      "id": "US-3",
+      "score": 21.0,
+      "missing": [],
+      "ready": true
     },
     {
-      "id": "US-4",
+      "title": "Save and load projects",
       "story": {
-        "as_a": "As a user",
+        "as_a": "user",
         "i_want": "to save my diagram projects locally and load them later",
         "so_that": "I don't lose my work when I close the browser or refresh the page"
       },
-      "title": "Save and load projects",
+      "description": "As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page.",
+      "requirements": [
+        "REQ-4"
+      ],
       "edge_cases": [
         "Projects should be stored in browser's local storage",
         "User should be able to create multiple projects",
         "Loading should preserve all diagram elements and structure"
       ],
-      "requirements": [
-        "REQ-4"
-      ],
-      "description": "",
-      "dod": [],
       "depends_on": [],
       "priority": "must",
-      "complexity": null,
-      "scores": {},
-      "score": null,
-      "missing": [
-        "complexity",
-        "clarity score"
-      ],
-      "ready": false
+      "complexity": 3,
+      "scores": {
+        "clarity": 5,
+        "business_value": 4,
+        "user_impact": 4,
+        "risk": 2,
+        "complexity": 3
+      },
+      "dod": [],
+      "id": "US-4",
+      "score": 20.0,
+      "missing": [],
+      "ready": true
     }
   ],
   "requirements": [
     {
       "id": "REQ-1",
       "title": "Create NS diagrams visually",
-      "description": "",
+      "description": "Users can create Nassi-Shneiderman diagrams using drag-and-drop elements from a palette to the diagram canvas.",
       "acceptance_criteria": [
         "User can drag elements from the left palette to the diagram canvas",
         "Elements appear in the correct position on the canvas",
@@ -141,14 +153,14 @@
       "stories": [
         "US-1"
       ],
-      "story_context": "US-1 Create NS diagrams visually: As a As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way."
+      "story_context": "US-1 Create NS diagrams visually: As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way."
     },
     {
       "id": "REQ-2",
       "title": "Generate code from diagrams",
-      "description": "",
+      "description": "Users can export generated code in Java and Python from their diagrams.",
       "acceptance_criteria": [
-        "User can select \"Generate Code\" option from menu",
+        "User can select 'Generate Code' option from menu",
         "Java code is generated and displayed in a code view panel",
         "Python code is generated and displayed in a code view panel",
         "Generated code matches the structure of the diagram elements",
@@ -164,14 +176,14 @@
       "stories": [
         "US-2"
       ],
-      "story_context": "US-2 Generate code from diagrams: As a As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages."
+      "story_context": "US-2 Generate code from diagrams: As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages."
     },
     {
       "id": "REQ-3",
       "title": "Simulate algorithm execution",
-      "description": "",
+      "description": "Users can run and step through diagrams to see how they execute with variable tracking.",
       "acceptance_criteria": [
-        "User can click \"Run\" button to start simulation",
+        "User can click 'Run' button to start simulation",
         "Execution steps through diagram elements one by one",
         "Variables are displayed and updated during execution",
         "User can pause/resume execution at any point",
@@ -188,14 +200,14 @@
       "stories": [
         "US-3"
       ],
-      "story_context": "US-3 Simulate algorithm execution: As a As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them."
+      "story_context": "US-3 Simulate algorithm execution: As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them."
     },
     {
       "id": "REQ-4",
       "title": "Save and load projects",
-      "description": "",
+      "description": "Users can save diagram projects locally and load them later.",
       "acceptance_criteria": [
-        "User can save current project using \"Save\" button",
+        "User can save current project using 'Save' button",
         "Project is stored in browser's localStorage",
         "User can load previously saved projects from menu",
         "Loaded projects maintain all diagram elements and structure",
@@ -211,7 +223,7 @@
       "stories": [
         "US-4"
       ],
-      "story_context": "US-4 Save and load projects: As a As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page."
+      "story_context": "US-4 Save and load projects: As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page."
     },
     {
       "id": "REQ-5",
@@ -365,7 +377,7 @@
         "User data is not transmitted to any external servers",
         "Generated code does not include malicious content"
       ],
-      "verification": "automated",
+      "verification": "review",
       "priority": "must",
       "kind": "non_functional",
       "check": null,
