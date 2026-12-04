@@ -2,6 +2,418 @@
   "name": "Structorizer",
   "description": "",
   "notes": [],
-  "stories": [],
-  "requirements": []
+  "stories": [
+    {
+      "id": "US-1",
+      "story": {
+        "as_a": "As a user",
+        "i_want": "to create Nassi-Shneiderman diagrams using drag-and-drop elements",
+        "so_that": "I can design algorithms in a visual, structured way"
+      },
+      "title": "Create NS diagrams visually",
+      "edge_cases": [
+        "Elements should be draggable from the palette to the diagram area",
+        "Different element types (loops, decisions, instructions) should be available",
+        "Diagram should support nesting of elements"
+      ],
+      "requirements": [
+        "REQ-1"
+      ],
+      "description": "",
+      "dod": [],
+      "depends_on": [],
+      "priority": "must",
+      "complexity": null,
+      "scores": {},
+      "score": null,
+      "missing": [
+        "complexity",
+        "clarity score"
+      ],
+      "ready": false
+    },
+    {
+      "id": "US-2",
+      "story": {
+        "as_a": "As a user",
+        "i_want": "to export generated code in Java and Python from my diagrams",
+        "so_that": "I can implement my algorithms in actual programming languages"
+      },
+      "title": "Generate code from diagrams",
+      "edge_cases": [
+        "Code generation should support all element types used in diagrams",
+        "Generated code should be syntactically correct",
+        "Different programming languages should be supported"
+      ],
+      "requirements": [
+        "REQ-2"
+      ],
+      "description": "",
+      "dod": [],
+      "depends_on": [],
+      "priority": "must",
+      "complexity": null,
+      "scores": {},
+      "score": null,
+      "missing": [
+        "complexity",
+        "clarity score"
+      ],
+      "ready": false
+    },
+    {
+      "id": "US-3",
+      "story": {
+        "as_a": "As a user",
+        "i_want": "to run and step through my diagrams to see how they execute",
+        "so_that": "I can understand the flow of my algorithms and debug them"
+      },
+      "title": "Simulate algorithm execution",
+      "edge_cases": [
+        "Simulation should handle input/output operations",
+        "Variables should be tracked during execution",
+        "User should be able to pause, resume, and step through execution"
+      ],
+      "requirements": [
+        "REQ-3"
+      ],
+      "description": "",
+      "dod": [],
+      "depends_on": [],
+      "priority": "must",
+      "complexity": null,
+      "scores": {},
+      "score": null,
+      "missing": [
+        "complexity",
+        "clarity score"
+      ],
+      "ready": false
+    },
+    {
+      "id": "US-4",
+      "story": {
+        "as_a": "As a user",
+        "i_want": "to save my diagram projects locally and load them later",
+        "so_that": "I don't lose my work when I close the browser or refresh the page"
+      },
+      "title": "Save and load projects",
+      "edge_cases": [
+        "Projects should be stored in browser's local storage",
+        "User should be able to create multiple projects",
+        "Loading should preserve all diagram elements and structure"
+      ],
+      "requirements": [
+        "REQ-4"
+      ],
+      "description": "",
+      "dod": [],
+      "depends_on": [],
+      "priority": "must",
+      "complexity": null,
+      "scores": {},
+      "score": null,
+      "missing": [
+        "complexity",
+        "clarity score"
+      ],
+      "ready": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "title": "Create NS diagrams visually",
+      "description": "",
+      "acceptance_criteria": [
+        "User can drag elements from the left palette to the diagram canvas",
+        "Elements appear in the correct position on the canvas",
+        "Multiple element types are supported (while, do-while, for, if, switch, instruction, call)",
+        "Nested elements can be created by placing elements inside other elements"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [
+        "US-1"
+      ],
+      "story_context": "US-1 Create NS diagrams visually: As a As a user, I want to create Nassi-Shneiderman diagrams using drag-and-drop elements, so that I can design algorithms in a visual, structured way."
+    },
+    {
+      "id": "REQ-2",
+      "title": "Generate code from diagrams",
+      "description": "",
+      "acceptance_criteria": [
+        "User can select \"Generate Code\" option from menu",
+        "Java code is generated and displayed in a code view panel",
+        "Python code is generated and displayed in a code view panel",
+        "Generated code matches the structure of the diagram elements",
+        "Generated code compiles/interprets without syntax errors"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [
+        "US-2"
+      ],
+      "story_context": "US-2 Generate code from diagrams: As a As a user, I want to export generated code in Java and Python from my diagrams, so that I can implement my algorithms in actual programming languages."
+    },
+    {
+      "id": "REQ-3",
+      "title": "Simulate algorithm execution",
+      "description": "",
+      "acceptance_criteria": [
+        "User can click \"Run\" button to start simulation",
+        "Execution steps through diagram elements one by one",
+        "Variables are displayed and updated during execution",
+        "User can pause/resume execution at any point",
+        "User can step backward through execution steps",
+        "Input prompts appear when code requires user input"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [
+        "US-3"
+      ],
+      "story_context": "US-3 Simulate algorithm execution: As a As a user, I want to run and step through my diagrams to see how they execute, so that I can understand the flow of my algorithms and debug them."
+    },
+    {
+      "id": "REQ-4",
+      "title": "Save and load projects",
+      "description": "",
+      "acceptance_criteria": [
+        "User can save current project using \"Save\" button",
+        "Project is stored in browser's localStorage",
+        "User can load previously saved projects from menu",
+        "Loaded projects maintain all diagram elements and structure",
+        "Multiple projects can be saved and loaded independently"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [
+        "US-4"
+      ],
+      "story_context": "US-4 Save and load projects: As a As a user, I want to save my diagram projects locally and load them later, so that I don't lose my work when I close the browser or refresh the page."
+    },
+    {
+      "id": "REQ-5",
+      "title": "Browser Compatibility",
+      "description": "The application must run in modern web browsers including Chrome, Firefox, Safari, and Edge.",
+      "acceptance_criteria": [
+        "Application loads and functions correctly in Chrome 80+",
+        "Application loads and functions correctly in Firefox 75+",
+        "Application loads and functions correctly in Safari 13+",
+        "Application loads and functions correctly in Edge 80+",
+        "No browser-specific code or dependencies"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-6",
+      "title": "Client-Side Only Operation",
+      "description": "The application must run entirely in the browser with no server-side dependencies.",
+      "acceptance_criteria": [
+        "No network requests are made for core functionality",
+        "All data is stored in browser's localStorage",
+        "Application works offline after initial load",
+        "No external libraries or services required for basic operation"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-7",
+      "title": "Multi-Language Support",
+      "description": "The application must support multiple languages including German, English, French, and Italian.",
+      "acceptance_criteria": [
+        "User can switch between supported languages using language selector",
+        "All UI elements are translated to the selected language",
+        "Language preference is saved between sessions",
+        "Default language is English"
+      ],
+      "verification": "automated",
+      "priority": "should",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-8",
+      "title": "Code Generation Quality",
+      "description": "Generated code must be syntactically correct and follow standard programming conventions.",
+      "acceptance_criteria": [
+        "Generated Java code compiles without syntax errors",
+        "Generated Python code interprets without syntax errors",
+        "Generated code follows standard formatting conventions for each language",
+        "Generated code includes appropriate variable declarations and structure matching the diagram"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-9",
+      "title": "Simulation Accuracy",
+      "description": "The simulation must accurately reflect the execution flow of the diagram.",
+      "acceptance_criteria": [
+        "Simulation follows the logical flow of the diagram elements",
+        "Variables are properly updated during execution",
+        "Input/output operations work as expected in the simulated environment",
+        "Loop and conditional structures execute correctly",
+        "Execution stops at appropriate points (end of program, errors)"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-10",
+      "title": "Performance Requirements",
+      "description": "The application must maintain responsive UI during normal operation.",
+      "acceptance_criteria": [
+        "Diagram creation and editing is responsive (less than 100ms delay)",
+        "Code generation completes within 500ms for typical diagrams",
+        "Simulation runs at 30+ FPS during execution",
+        "Memory usage remains stable during extended use"
+      ],
+      "verification": "automated",
+      "priority": "should",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-11",
+      "title": "Data Persistence",
+      "description": "User projects must be reliably stored and retrieved from browser storage.",
+      "acceptance_criteria": [
+        "Projects are saved to localStorage automatically after editing",
+        "Projects can be loaded successfully after browser restart",
+        "Data integrity is maintained during save/load operations",
+        "User can have multiple projects simultaneously"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-12",
+      "title": "Security Requirements",
+      "description": "The application must not expose user data or allow malicious code execution.",
+      "acceptance_criteria": [
+        "No external network requests are made",
+        "No code execution outside of controlled simulation environment",
+        "User data is not transmitted to any external servers",
+        "Generated code does not include malicious content"
+      ],
+      "verification": "automated",
+      "priority": "must",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-13",
+      "title": "Export Functionality",
+      "description": "Users should be able to export diagrams as images.",
+      "acceptance_criteria": [
+        "User can export diagram as PNG image",
+        "Exported image maintains diagram quality and layout",
+        "Export functionality works for diagrams of various sizes",
+        "Exported images are saved in user's download folder"
+      ],
+      "verification": "automated",
+      "priority": "should",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    },
+    {
+      "id": "REQ-14",
+      "title": "Undo/Redo Functionality",
+      "description": "The application must support undo and redo operations for diagram editing.",
+      "acceptance_criteria": [
+        "User can undo last 50 editing actions",
+        "User can redo previously undone actions",
+        "Undo/redo works across all diagram elements and modifications",
+        "Undo/redo state is preserved during save/load operations"
+      ],
+      "verification": "automated",
+      "priority": "should",
+      "kind": "non_functional",
+      "check": null,
+      "result": null,
+      "passed_review": false,
+      "fail_streak": 0,
+      "stories": [],
+      "story_context": ""
+    }
+  ]
 }
