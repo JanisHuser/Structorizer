@@ -3,33 +3,53 @@
  */
 export class SimulationService {
   /**
-   * Executes a diagram step-by-step
+   * Starts simulation of a diagram
+   * @param diagram The diagram to simulate
+   * @returns A Promise that resolves when simulation is complete
    */
-  executeDiagram(diagram: DiagramElement[]): Promise<void> {
+  startSimulation(diagram: any): Promise<void> {
     // Not implemented yet (S3)
     throw new Error('Not implemented yet (S3)');
   }
 
   /**
-   * Gets current execution state
+   * Executes the next step in the simulation
+   * @returns A Promise that resolves with the execution result
    */
-  getCurrentState(): Promise<any> {
+  nextStep(): Promise<any> {
     // Not implemented yet (S3)
     throw new Error('Not implemented yet (S3)');
   }
 
   /**
-   * Steps forward in execution
+   * Pauses the simulation
    */
-  stepForward(): Promise<void> {
+  pauseSimulation(): void {
     // Not implemented yet (S3)
     throw new Error('Not implemented yet (S3)');
   }
 
   /**
-   * Steps backward in execution
+   * Resumes the simulation
    */
-  stepBackward(): Promise<void> {
+  resumeSimulation(): void {
+    // Not implemented yet (S3)
+    throw new Error('Not implemented yet (S3)');
+  }
+
+  /**
+   * Gets current simulation state
+   * @returns The current simulation state
+   */
+  getSimulationState(): any {
+    // Not implemented yet (S3)
+    throw new Error('Not implemented yet (S3)');
+  }
+
+  /**
+   * Resets the simulation
+   */
+  resetSimulation(): void {
     // Not implemented yet (S3)
     throw new Error('Not implemented yet (S3)');
   }

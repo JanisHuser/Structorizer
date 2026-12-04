@@ -1,74 +1,67 @@
 # Structorizer - NSS Diagram Editor
 
-A web-based Nassi-Shneiderman diagram editor built with React and TypeScript.
+A web-based Nassi-Shneiderman diagram editor with drag-and-drop functionality, code generation, and algorithm simulation.
 
-## Project Structure
+## Features Implemented (Architecture Sprint)
 
-This project follows the contract specifications with the following structure:
+This is the initial architecture sprint (S0) that implements the core foundational services and structure:
 
-### Entry Points
-- `src/main.tsx` - Main application entry point
-- `src/App.tsx` - Application root component
+### Core Services
+- **diagramService**: Manages diagram structure, element creation, and nesting
+- **codeGenerationService**: Converts diagram to Java/Python code (stub implementation)
+- **simulationService**: Handles algorithm execution simulation (stub implementation)
+- **projectService**: Manages localStorage operations for projects (stub implementation)
+- **undoRedoService**: Implements undo/redo functionality for diagram editing (stub implementation)
+- **exportService**: Handles diagram export functionality (stub implementation)
 
 ### Public Components
-- `DiagramCanvas` - Renders the diagram area with drag-and-drop functionality
-- `ElementPalette` - Displays available elements for dragging to canvas
-- `CodeView` - Shows generated code in Java and Python
-- `SimulationPanel` - Handles algorithm execution simulation
-- `ProjectManager` - Manages saving/loading projects
+- **DiagramCanvas**: Renders the diagram area with drag-and-drop functionality
+- **ElementPalette**: Displays available elements for dragging to canvas
+- **CodeView**: Shows generated code in Java and Python
+- **SimulationPanel**: Handles algorithm execution simulation
+- **ProjectManager**: Manages saving/loading projects
+- **LanguageSelector**: Handles multi-language support
 
-### Public Services
-- `diagramService` - Manages diagram structure, element creation, nesting
-- `codeGenerationService` - Converts diagram to Java/Python code
-- `simulationService` - Executes diagrams step-by-step with variable tracking
-- `projectService` - Handles localStorage operations for projects
+### Data Types
+- **DiagramElement**: {id: string, type: string, content: string, children?: DiagramElement[]}
+- **Project**: {id: string, name: string, diagram: DiagramElement[], createdAt: Date}
 
-### Public Types
-- `DiagramElement` - {id: string, type: string, content: string, children?: DiagramElement[]}
-- `Project` - {id: string, name: string, diagram: DiagramElement[], createdAt: Date}
+## Architecture
 
-## Getting Started
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm (v8 or higher)
-
-### Installation
-```bash
-npm install
-```
-
-### Development
-```bash
-npm run dev
-```
-
-### Testing
-```bash
-npm test
-```
-
-### Building for Production
-```bash
-npm run build
-```
+The application follows a clean architecture with:
+- Services layer for business logic
+- Components layer for UI elements
+- Types definitions for data structures
+- Internationalization support
 
 ## Running the Application
 
-1. Start development server: `npm run dev`
-2. Wait for readiness: `curl -sf localhost:5173`
-3. Smoke test: `curl -sf localhost:5173`
+```bash
+# Install dependencies
+npm install
 
-## Architecture Sprint Status
+# Build the project
+npm run build
 
-This is the architecture sprint (S0) that sets up the basic project structure and wiring. The following features are implemented:
+# Start development server
+npm run dev
 
-- ✅ React/Vite project with TypeScript
-- ✅ Basic directory structure for components, services, types and utils
-- ✅ Entry points as specified in contract
-- ✅ Public components with proper signatures
-- ✅ Public services with proper signatures
-- ✅ Public types as specified in contract
-- ✅ Unit test harness with passing tests
+# Run tests
+npm test
+```
 
-The actual functionality for diagram creation (S1), code generation (S2), simulation (S3) and project management (S4) will be implemented in subsequent sprints.
+## Development Guidelines
+
+- One responsibility per module; split files that do several unrelated things.
+- Configuration in one place, read from the environment; no hard-coded secrets or URLs.
+- No business logic in routes, controllers or UI components: they call services.
+- Unit tests mirror the source layout (src/pkg/x.py -> tests/unit/test_x.py).
+
+## Requirements Coverage
+
+This sprint implements the core architecture needed for all requirements:
+- REQ-1: Create NS diagrams visually (core structure)
+- REQ-2: Generate code from diagrams (core service)
+- REQ-3: Simulate algorithm execution (core service)
+- REQ-4: Save and load projects (core service)
+- All non-functional requirements (architecture foundation)
