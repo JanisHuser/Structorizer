@@ -1335,7 +1335,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1357,7 +1357,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-15",
+    "assignee": "fixer:REQ-2",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1402,6 +1402,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-2"
+      },
+      {
+        "t": 1796469608.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796469608.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1422,7 +1434,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1444,7 +1456,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-16",
+    "assignee": "fixer:REQ-2",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1489,6 +1501,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-2"
+      },
+      {
+        "t": 1796469608.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796469608.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1509,7 +1533,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1531,7 +1555,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-17",
+    "assignee": "fixer:REQ-2",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1576,6 +1600,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-2"
+      },
+      {
+        "t": 1796469608.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796469608.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1596,7 +1632,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1618,7 +1654,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-18",
+    "assignee": "fixer:REQ-2",
     "attempts": 1,
     "waiting_on": "",
     "history": [
@@ -1681,6 +1717,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-2"
+      },
+      {
+        "t": 1796469608.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796469608.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1701,7 +1749,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1723,7 +1771,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-19",
+    "assignee": "fixer:REQ-2",
     "attempts": 1,
     "waiting_on": "",
     "history": [
@@ -1786,6 +1834,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-2"
+      },
+      {
+        "t": 1796469608.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796469608.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   }

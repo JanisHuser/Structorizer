@@ -157,6 +157,7 @@ export class CodeGenerationService {
           code += `${indent}}\n`;
         } else {
           // Python doesn't have switch, so we'll implement it as if-elif-else chain
+          // For now, just generate a basic structure - more complex handling needed for real switch cases
           code += `${indent}if ${element.content}:\n`;
           if (element.children && element.children.length > 0) {
             element.children.forEach((child: any) => {

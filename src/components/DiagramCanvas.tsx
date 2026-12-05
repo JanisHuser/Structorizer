@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './DiagramCanvas.css';
 import { DiagramElement } from '../types';
 
@@ -13,13 +13,11 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
   onElementsChange,
   onDropElement
 }) => {
-  const [isDragging, setIsDragging] = useState(false);
   const [draggedElement, setDraggedElement] = useState<DiagramElement | null>(null);
 
   const handleDragStart = (e: React.DragEvent, element: DiagramElement) => {
     e.dataTransfer.setData('element', JSON.stringify(element));
     setDraggedElement(element);
-    setIsDragging(true);
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -28,7 +26,6 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
 
   const handleDrop = (e: React.DragEvent, targetElementId?: string) => {
     e.preventDefault();
-    setIsDragging(false);
     
     if (!draggedElement) return;
     
@@ -41,13 +38,6 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
     }
     
     setDraggedElement(null);
-  };
-
-  const handleNestedDrop = (targetElementId: string) => {
-    if (!draggedElement || !onDropElement) return;
-    
-    // Call the parent drop handler with target element ID to indicate nesting
-    onDropElement(draggedElement, targetElementId);
   };
 
   const renderElement = (element: DiagramElement, depth: number = 0) => {
