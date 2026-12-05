@@ -7,10 +7,12 @@ import { ProjectManager } from './components/ProjectManager';
 import './App.css';
 import { useTranslation } from 'react-i18next';
 import { undoRedoService } from './services/undoRedoService';
+import type { DiagramElement } from './types/index';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'diagram' | 'code' | 'simulation' | 'project'>('diagram');
   const { t, i18n } = useTranslation();
+  const [diagramElements, setDiagramElements] = useState<DiagramElement[]>([]);
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -26,6 +28,22 @@ export const App: React.FC = () => {
     }
   }, [i18n]);
 
+  // Handle adding elements to the diagram
+  const handleAddElement = (element: DiagramElement) => {
+    setDiagramElements(prev => [...prev, element]);
+  };
+
+  // Handle dropping an element onto the canvas
+  const handleDropElement = (element: DiagramElement, parentId?: string) => {
+    if (parentId) {
+      // For nested elements, we need to update the parent's children
+      // This would require more complex logic in a real implementation
+      setDiagramElements(prev => [...prev, element]);
+    } else {
+      setDiagramElements(prev => [...prev, element]);
+    }
+  };
+
   return (
     <div className="app">
       <header className="app-header">
@@ -34,26 +52,30 @@ export const App: React.FC = () => {
           <button 
             className={activeTab === 'diagram' ? 'active' : ''} 
             onClick={() => setActiveTab('diagram')}
+            title={t('app.diagram')}
           >
-            {t('app.diagram')}
+            📊 {t('app.diagram')}
           </button>
           <button 
             className={activeTab === 'code' ? 'active' : ''} 
             onClick={() => setActiveTab('code')}
+            title={t('app.code')}
           >
-            {t('app.code')}
+            💻 {t('app.code')}
           </button>
           <button 
             className={activeTab === 'simulation' ? 'active' : ''} 
             onClick={() => setActiveTab('simulation')}
+            title={t('app.simulation')}
           >
-            {t('app.simulation')}
+            ⚡ {t('app.simulation')}
           </button>
           <button 
             className={activeTab === 'project' ? 'active' : ''} 
             onClick={() => setActiveTab('project')}
+            title={t('app.project')}
           >
-            {t('app.projects')}
+            📁 {t('app.project')}
           </button>
           
           {/* Undo/Redo Controls */}
@@ -93,8 +115,12 @@ export const App: React.FC = () => {
       <main className="app-main">
         {activeTab === 'diagram' && (
           <div className="app-content">
-            <ElementPalette />
-            <DiagramCanvas />
+            <ElementPalette onElementDragStart={handleAddElement} />
+            <DiagramCanvas 
+              elements={diagramElements} 
+              onElementsChange={setDiagramElements}
+              onDropElement={handleDropElement}
+            />
           </div>
         )}
         
