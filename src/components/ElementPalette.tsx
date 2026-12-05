@@ -1,4 +1,5 @@
 import React from 'react';
+import './ElementPalette.css';
 
 interface ElementPaletteProps {
   onElementDragStart?: (elementType: string) => void;

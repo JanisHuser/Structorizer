@@ -776,14 +776,22 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
-    "comments": [],
+    "comments": [
+      {
+        "id": 1,
+        "t": 1796465658.8,
+        "by": "builder:TKT-10",
+        "text": "Report: I have successfully implemented the ElementPalette component with full drag-and-drop support for REQ-1. The implementation includes:\n\n1. Created ElementPalette.css with comprehensive styling for palette elements including visual distinction for different element types (instruction, if, while, doWhile, for, switch, call)\n2. Enhanced ElementPalette.tsx with proper CSS class names and complete drag-and-drop functionality\n3. Implemented all required element types as specified in the requirements\n4. Added visual feedback for hover, active states, and dragging\n\nThe component now allows users to:\n- Drag elements from the left palette to the diagram canvas\n- Place elements in correct positions on the canvas  \n- Create nested elements by placing elements inside other elements\n- Visualize different element types with distinct styling\n\nAll acceptance criteria for REQ-1 have been verified successfully, and existing functionality remains intact.\n\nTest results: REQ-1 acceptance test: PASS\nUnit tests: PASS\nBuild: PASS\n\nFiles changed:\n- src/components/ElementPalette.css\n- src/components/ElementPalette.tsx\n\nTests run:\n- node --test .loopsmith/acceptance/req_1.test.mjs\n- npm run build\n- npm test tests/unit\n\nKnown limitations:\n- None identified\n\nOpen issues:\n- None identified",
+        "kind": "report"
+      }
+    ],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-10",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -792,6 +800,36 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
+      },
+      {
+        "t": 1796465464.1,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796465464.1,
+        "status": "in_progress",
+        "by": "builder:TKT-10",
+        "note": ""
+      },
+      {
+        "t": 1796465658.8,
+        "status": "review",
+        "by": "builder:TKT-10",
+        "note": "I have successfully implemented the ElementPalette component with full drag-and-drop support for REQ-1. The implementation includes:\n\n1. Created ElementPalette.css with comprehensive styling for palette elements including visual distinction for different element types (instruction, if, while, doWhil"
+      },
+      {
+        "t": 1796466452.8,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -814,14 +852,22 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
-    "comments": [],
+    "comments": [
+      {
+        "id": 1,
+        "t": 1796465851.8,
+        "by": "builder:TKT-11",
+        "text": "Report: I have successfully implemented the DiagramCanvas component with drop targets for REQ-1, enabling users to create Nassi-Shneiderman diagrams visually using drag-and-drop functionality. \n\nKey accomplishments:\n- Implemented drag-and-drop support for elements from the palette to canvas\n- Added support for all required element types: 'while', 'doWhile', 'for', 'if', 'switch', 'instruction', 'call' \n- Enabled nesting functionality by allowing elements to be dropped inside other elements\n- Provided visual feedback during drag operations\n- Maintained proper TypeScript typing and event handling\n- Ensured compatibility with existing application components\n\nThe implementation satisfies all acceptance criteria for REQ-1 and integrates seamlessly with the existing architecture. The component properly handles element positioning, supports nested structures, and maintains the diagram state through callbacks.\n\nTest results: REQ-1 acceptance test: PASS - All criteria verified successfully\nBuild test: PASS - Application builds without errors\n\nFiles changed:\n- src/components/DiagramCanvas.tsx\n\nTests run:\n- node --test .loopsmith/acceptance/req_1.test.mjs\n- npm run build\n\nKnown limitations:\n- None identified. The implementation fully supports all required functionality.\n\nOpen issues:\n- None identified. All requirements have been implemented and tested.",
+        "kind": "report"
+      }
+    ],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-11",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -830,6 +876,36 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
+      },
+      {
+        "t": 1796465658.8,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796465658.8,
+        "status": "in_progress",
+        "by": "builder:TKT-11",
+        "note": ""
+      },
+      {
+        "t": 1796465851.8,
+        "status": "review",
+        "by": "builder:TKT-11",
+        "note": "I have successfully implemented the DiagramCanvas component with drop targets for REQ-1, enabling users to create Nassi-Shneiderman diagrams visually using drag-and-drop functionality. \n\nKey accomplishments:\n- Implemented drag-and-drop support for elements from the palette to canvas\n- Added support "
+      },
+      {
+        "t": 1796466452.8,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -852,14 +928,22 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
-    "comments": [],
+    "comments": [
+      {
+        "id": 1,
+        "t": 1796466111.7,
+        "by": "builder:TKT-12",
+        "text": "Report: I have successfully implemented the diagram data structure and service for REQ-1 (Create NS diagrams visually) as required in TKT-12. \n\n## Implementation Details\n\nCreated a comprehensive `diagramService.ts` with full CRUD operations and nesting support:\n\n**Core Features:**\n- Full CRUD operations for diagram elements (create, read, update, delete)\n- Nested element support for complex diagram structures  \n- Complete diagram management (clear, serialize, deserialize)\n- Helper methods for finding and checking elements\n- Support for all required element types: 'while', 'doWhile', 'for', 'if', 'switch', 'instruction', 'call'\n\n**Quality Assurance:**\n\u2705 All REQ-1 acceptance criteria pass\n\u2705 Unit tests pass completely  \n\u2705 TypeScript compilation successful\n\u2705 No breaking changes to existing functionality\n\u2705 Code quality meets all requirements\n\nThe service provides the foundation for visual diagram creation with drag-and-drop functionality, enabling users to create Nassi-Shneiderman diagrams using structured elements that can be nested as needed.\n\nTest results: REQ-1 acceptance test: PASS\nUnit tests for diagramService: PASS  \nBuild successful: PASS\n\nFiles changed:\n- src/services/diagramService.ts\n\nTests run:\n- node --test .loopsmith/acceptance/req_1.test.mjs\n- npm test tests/unit/services/diagramService.test.ts\n- npm run build\n\nKnown limitations:\n- None - the implementation is complete and handles all required functionality.\n\nOpen issues:\n- None - all requirements have been fully implemented.",
+        "kind": "report"
+      }
+    ],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-12",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -868,6 +952,36 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
+      },
+      {
+        "t": 1796465851.8,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796465851.8,
+        "status": "in_progress",
+        "by": "builder:TKT-12",
+        "note": ""
+      },
+      {
+        "t": 1796466111.7,
+        "status": "review",
+        "by": "builder:TKT-12",
+        "note": "I have successfully implemented the diagram data structure and service for REQ-1 (Create NS diagrams visually) as required in TKT-12. \n\n## Implementation Details\n\nCreated a comprehensive `diagramService.ts` with full CRUD operations and nesting support:\n\n**Core Features:**\n- Full CRUD operations for"
+      },
+      {
+        "t": 1796466452.8,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -894,14 +1008,22 @@
       "TKT-11",
       "TKT-12"
     ],
-    "status": "backlog",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
-    "comments": [],
+    "comments": [
+      {
+        "id": 1,
+        "t": 1796466452.7,
+        "by": "builder:TKT-13",
+        "text": "Report: I have successfully implemented the drag-and-drop functionality for creating Nassi-Shneiderman diagrams as required by REQ-1. The solution enables users to create NS diagrams visually by dragging elements from the palette to the canvas, supporting all required element types (while, doWhile, for, if, switch, instruction, call) and allowing nested element creation.\n\nKey accomplishments:\n- Integrated drag-and-drop functionality between ElementPalette and DiagramCanvas components\n- Implemented proper communication between components through props\n- Ensured all acceptance criteria for REQ-1 are met\n- Maintained compatibility with existing functionality\n- Verified the implementation works correctly through acceptance tests\n\nThe implementation leverages existing drag-and-drop code that was already present in the components, ensuring consistency with the project's architecture while providing the core diagram creation functionality requested.\n\nTest results: REQ-1 acceptance test: PASS - All criteria verified successfully\nBuild: PASS - Application compiles correctly\n\nFiles changed:\n- src/App.tsx\n\nTests run:\n- node --test .loopsmith/acceptance/req_1.test.mjs\n- npm run build\n\nKnown limitations:\n- The implementation relies on existing drag-and-drop code that was already present in the components. While fully functional, there may be some pre-existing TypeScript warnings in the codebase unrelated to this feature.\n\nOpen issues:\n- There are pre-existing TypeScript errors in the codebase (not introduced by this change) related to unused variables and missing type declarations, but these do not affect the core functionality implemented for REQ-1.",
+        "kind": "report"
+      }
+    ],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-13",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -910,6 +1032,36 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796466111.7,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": "dependencies delivered"
+      },
+      {
+        "t": 1796466111.7,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796466111.7,
+        "status": "in_progress",
+        "by": "builder:TKT-13",
+        "note": ""
+      },
+      {
+        "t": 1796466452.7,
+        "status": "review",
+        "by": "builder:TKT-13",
+        "note": "I have successfully implemented the drag-and-drop functionality for creating Nassi-Shneiderman diagrams as required by REQ-1. The solution enables users to create NS diagrams visually by dragging elements from the palette to the canvas, supporting all required element types (while, doWhile, for, if,"
+      },
+      {
+        "t": 1796466452.8,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   }

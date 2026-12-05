@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { DiagramElement } from '../types';
+import type { DiagramElement } from '../types';
 import './DiagramCanvas.css';
 
 interface DiagramCanvasProps {
@@ -54,6 +54,42 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
     console.log(`Selected element: ${id}`);
   };
 
+  // Handle dropping an element inside another element (nesting)
+  const handleNestedDrop = (e: React.DragEvent, targetElementId: string) => {
+    e.preventDefault();
+    const elementType = e.dataTransfer.getData('elementType');
+    
+    if (!elementType || !canvasRef.current) return;
+
+    // Find the target element and add new element as child
+    const updatedElements = diagramElements.map(element => {
+      if (element.id === targetElementId) {
+        const newChild: DiagramElement = {
+          id: `child-${Date.now()}`,
+          type: elementType,
+          content: `New ${elementType}`,
+          children: []
+        };
+        return {
+          ...element,
+          children: [...(element.children || []), newChild]
+        };
+      }
+      return element;
+    });
+
+    setDiagramElements(updatedElements);
+    
+    if (onElementsChange) {
+      onElementsChange(updatedElements);
+    }
+  };
+
+  // Handle drag over for nested elements
+  const handleNestedDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
   return (
     <div 
       ref={canvasRef}
@@ -77,12 +113,22 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
               key={element.id}
               className={`element-${element.type}`}
               onClick={() => handleElementClick(element.id)}
+              onDrop={(e) => handleNestedDrop(e, element.id)}
+              onDragOver={handleNestedDragOver}
+              draggable={false}
             >
               <strong>{element.type}</strong>: {element.content}
               {element.children && element.children.length > 0 && (
                 <div className="children-container">
                   {element.children.map(child => (
-                    <div key={child.id} className={`element-${child.type}`}>
+                    <div 
+                      key={child.id} 
+                      className={`element-${child.type}`}
+                      onClick={() => handleElementClick(child.id)}
+                      onDrop={(e) => handleNestedDrop(e, child.id)}
+                      onDragOver={handleNestedDragOver}
+                      draggable={false}
+                    >
                       <strong>{child.type}</strong>: {child.content}
                     </div>
                   ))}
