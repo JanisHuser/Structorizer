@@ -776,7 +776,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -861,6 +861,12 @@
         "status": "qa",
         "by": "fixer:REQ-1",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467390.8,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 2"
       }
     ]
   },
@@ -883,7 +889,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -968,6 +974,12 @@
         "status": "qa",
         "by": "fixer:REQ-1",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467390.8,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 2"
       }
     ]
   },
@@ -990,7 +1002,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1075,6 +1087,12 @@
         "status": "qa",
         "by": "fixer:REQ-1",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467390.8,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 2"
       }
     ]
   },
@@ -1101,7 +1119,7 @@
       "TKT-11",
       "TKT-12"
     ],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1193,6 +1211,12 @@
         "status": "qa",
         "by": "fixer:REQ-1",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467390.8,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 2"
       }
     ]
   },
@@ -1201,12 +1225,12 @@
     "sprint": "S1",
     "type": "bug",
     "title": "the tests gate fails QA",
-    "description": "The project's own unit tests FAIL verification (the test gate).\n\ntests: FAIL (`npm test` exit 1)\n\n> workspace@1.0.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90m/workspace\u001b[39m\n\n\u001b[90mstdout\u001b[2m | .loopsmith/acceptance/req_1.test.mjs\n\u001b[22m\u001b[39mChecking for required files to support NS diagram creation...\nSupported element types: [ \u001b[32m'while'\u001b[39m, \u001b[32m'doWhile'\u001b[39m, \u001b[32m'for'\u001b[39m, \u001b[32m'if'\u001b[39m, \u001b[32m'switch'\u001b[39m, \u001b[32m'instruction'\u001b[39m, \u001b[32m'call'\u001b[39m ]\nAll REQ-1 acceptance criteria verified successfully\n\nTAP version 13\n# Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\nok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\n  ---\n  duration_ms: 4.868814\n  ...\n \u001b[32m\u2713\u001b[39m tests/unit/services/diagramService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/undoRedoService.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/app.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/projectService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/index.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/i18n.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/codeGenerationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/exportService.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m1 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/simulationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Failed Suites 1 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m .loopsmith/acceptance/req_1.test.mjs\u001b[2m [ .loopsmith/acceptance/req_1.test.mjs ]\u001b[22m\n\u001b[31m\u001b[1mError\u001b[22m: No test suite found in file /workspace/.loopsmith/acceptance/req_1.test.mjs\u001b[39m\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m1 skipped\u001b[39m\u001b[90m (15)\u001b[39m\n\u001b[2m   Start at \u001b[22m 10:27:38\n\u001b[2m   Duration \u001b[22m 851ms\u001b[2m (transform 107ms, setup 0ms, collect 196ms, tests 20ms, environment 2ms, prepare 498ms)\u001b[22m\n\n\n\nFix the code (not the tests), then call run_tests until they pass.",
+    "description": "The project's own unit tests FAIL verification (the test gate).\n\ntests: FAIL (`npm test` exit 1)\n\n> workspace@1.0.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90m/workspace\u001b[39m\n\n\u001b[90mstdout\u001b[2m | .loopsmith/acceptance/req_1.test.mjs\n\u001b[22m\u001b[39mChecking for required files to support NS diagram creation...\nSupported element types: [ \u001b[32m'while'\u001b[39m, \u001b[32m'doWhile'\u001b[39m, \u001b[32m'for'\u001b[39m, \u001b[32m'if'\u001b[39m, \u001b[32m'switch'\u001b[39m, \u001b[32m'instruction'\u001b[39m, \u001b[32m'call'\u001b[39m ]\nAll REQ-1 acceptance criteria verified successfully\n\nTAP version 13\n# Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\nok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\n  ---\n  duration_ms: 4.237102\n  ...\n \u001b[32m\u2713\u001b[39m tests/unit/services/exportService.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m1 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/undoRedoService.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/i18n.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/codeGenerationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/simulationService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/index.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/projectService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/unit/services/diagramService.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/app.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Failed Suites 1 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m .loopsmith/acceptance/req_1.test.mjs\u001b[2m [ .loopsmith/acceptance/req_1.test.mjs ]\u001b[22m\n\u001b[31m\u001b[1mError\u001b[22m: No test suite found in file /workspace/.loopsmith/acceptance/req_1.test.mjs\u001b[39m\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m1 skipped\u001b[39m\u001b[90m (15)\u001b[39m\n\u001b[2m   Start at \u001b[22m 10:42:02\n\u001b[2m   Duration \u001b[22m 849ms\u001b[2m (transform 102ms, setup 0ms, collect 182ms, tests 19ms, environment 2ms, prepare 505ms)\u001b[22m\n\n\n\nFix the code (not the tests), then call run_tests until they pass.",
     "acceptance": [],
     "requirements": [],
     "story": "",
     "depends_on": [],
-    "status": "qa",
+    "status": "ready",
     "key": "gate:tests",
     "parent": "",
     "links": [],
@@ -1254,6 +1278,12 @@
         "status": "qa",
         "by": "fixer:tests",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467390.8,
+        "status": "ready",
+        "by": "qa",
+        "note": "still failing in QA round 2"
       }
     ]
   }
