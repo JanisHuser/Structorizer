@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { DiagramCanvas } from './components/DiagramCanvas';
 import { ElementPalette } from './components/ElementPalette';
 import { CodeView } from './components/CodeView';
@@ -35,12 +35,32 @@ export const App: React.FC = () => {
 
   // Handle dropping an element onto the canvas
   const handleDropElement = (element: DiagramElement, parentId?: string) => {
-    if (parentId) {
-      // For nested elements, we need to update the parent's children
-      // This would require more complex logic in a real implementation
+    if (!parentId) {
+      // Drop on canvas - add to root level
       setDiagramElements(prev => [...prev, element]);
     } else {
-      setDiagramElements(prev => [...prev, element]);
+      // Drop inside another element - need to find parent and add as child
+      const updateElements = (elements: DiagramElement[]): DiagramElement[] => {
+        return elements.map(el => {
+          if (el.id === parentId) {
+            // Found the parent element, add the new element as a child
+            return {
+              ...el,
+              children: [...(el.children || []), element]
+            };
+          }
+          // If this element has children, recursively check them
+          if (el.children && el.children.length > 0) {
+            return {
+              ...el,
+              children: updateElements(el.children)
+            };
+          }
+          return el;
+        });
+      };
+      
+      setDiagramElements(prev => updateElements(prev));
     }
   };
 

@@ -1,145 +1,94 @@
-import React, { useState, useRef, useEffect } from 'react';
-import type { DiagramElement } from '../types';
+import React, { useState } from 'react';
 import './DiagramCanvas.css';
+import { DiagramElement } from '../types';
 
 interface DiagramCanvasProps {
-  elements?: DiagramElement[];
-  onElementsChange?: (elements: DiagramElement[]) => void;
+  elements: DiagramElement[];
+  onElementsChange: (elements: DiagramElement[]) => void;
+  onDropElement?: (element: DiagramElement, parentId?: string) => void;
 }
 
 export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({ 
-  elements = [], 
-  onElementsChange 
+  elements, 
+  onElementsChange,
+  onDropElement
 }) => {
-  const [diagramElements, setDiagramElements] = useState<DiagramElement[]>(elements);
-  const canvasRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [draggedElement, setDraggedElement] = useState<DiagramElement | null>(null);
 
-  // Handle drag start from palette
-  const handleDragStart = (e: React.DragEvent, elementType: string) => {
-    e.dataTransfer.setData('elementType', elementType);
+  const handleDragStart = (e: React.DragEvent, element: DiagramElement) => {
+    e.dataTransfer.setData('element', JSON.stringify(element));
+    setDraggedElement(element);
+    setIsDragging(true);
   };
 
-  // Handle drop on canvas
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    const elementType = e.dataTransfer.getData('elementType');
-    
-    if (!elementType || !canvasRef.current) return;
-
-    const rect = canvasRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const newElement: DiagramElement = {
-      id: `element-${Date.now()}`,
-      type: elementType,
-      content: `New ${elementType}`,
-      children: []
-    };
-
-    setDiagramElements(prev => [...prev, newElement]);
-    
-    if (onElementsChange) {
-      onElementsChange([...diagramElements, newElement]);
-    }
-  };
-
-  // Handle drag over
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
 
-  // Handle element click to select
-  const handleElementClick = (id: string) => {
-    console.log(`Selected element: ${id}`);
-  };
-
-  // Handle dropping an element inside another element (nesting)
-  const handleNestedDrop = (e: React.DragEvent, targetElementId: string) => {
+  const handleDrop = (e: React.DragEvent, targetElementId?: string) => {
     e.preventDefault();
-    const elementType = e.dataTransfer.getData('elementType');
+    setIsDragging(false);
     
-    if (!elementType || !canvasRef.current) return;
-
-    // Find the target element and add new element as child
-    const updatedElements = diagramElements.map(element => {
-      if (element.id === targetElementId) {
-        const newChild: DiagramElement = {
-          id: `child-${Date.now()}`,
-          type: elementType,
-          content: `New ${elementType}`,
-          children: []
-        };
-        return {
-          ...element,
-          children: [...(element.children || []), newChild]
-        };
-      }
-      return element;
-    });
-
-    setDiagramElements(updatedElements);
+    if (!draggedElement) return;
     
-    if (onElementsChange) {
-      onElementsChange(updatedElements);
+    // Call the parent drop handler if provided
+    if (onDropElement) {
+      onDropElement(draggedElement, targetElementId);
+    } else {
+      // Fallback: add to root level if no handler provided
+      onElementsChange([...elements, draggedElement]);
     }
+    
+    setDraggedElement(null);
   };
 
-  // Handle drag over for nested elements
-  const handleNestedDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
+  const handleNestedDrop = (targetElementId: string) => {
+    if (!draggedElement || !onDropElement) return;
+    
+    // Call the parent drop handler with target element ID to indicate nesting
+    onDropElement(draggedElement, targetElementId);
+  };
+
+  const renderElement = (element: DiagramElement, depth: number = 0) => {
+    const isNested = depth > 0;
+    
+    return (
+      <div 
+        key={element.id}
+        className={`diagram-element ${element.type} ${isNested ? 'nested' : ''}`}
+        onDragOver={handleDragOver}
+        onDrop={(e) => handleDrop(e, element.id)}
+        draggable
+        onDragStart={(e) => handleDragStart(e, element)}
+      >
+        <div className="element-content">
+          {element.content || element.type}
+        </div>
+        
+        {/* Render children if they exist */}
+        {element.children && element.children.length > 0 && (
+          <div className="children-container">
+            {element.children.map(child => renderElement(child, depth + 1))}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
     <div 
-      ref={canvasRef}
       className="diagram-canvas"
-      onDrop={handleDrop}
       onDragOver={handleDragOver}
+      onDrop={(e) => handleDrop(e)}
     >
-      <div className="canvas-header">
-        <h2>Diagram Canvas</h2>
-        <p>Drag elements from the palette to create your diagram</p>
-      </div>
-      
-      {diagramElements.length === 0 ? (
-        <div className="empty-canvas">
-          <p>Drop elements here to start building your diagram</p>
-        </div>
+      {elements.length > 0 ? (
+        elements.map(element => renderElement(element, 0))
       ) : (
-        <div className="diagram-elements">
-          {diagramElements.map(element => (
-            <div 
-              key={element.id}
-              className={`element-${element.type}`}
-              onClick={() => handleElementClick(element.id)}
-              onDrop={(e) => handleNestedDrop(e, element.id)}
-              onDragOver={handleNestedDragOver}
-              draggable={false}
-            >
-              <strong>{element.type}</strong>: {element.content}
-              {element.children && element.children.length > 0 && (
-                <div className="children-container">
-                  {element.children.map(child => (
-                    <div 
-                      key={child.id} 
-                      className={`element-${child.type}`}
-                      onClick={() => handleElementClick(child.id)}
-                      onDrop={(e) => handleNestedDrop(e, child.id)}
-                      onDragOver={handleNestedDragOver}
-                      draggable={false}
-                    >
-                      <strong>{child.type}</strong>: {child.content}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+        <div className="empty-canvas">
+          <p>Drag elements from the palette to start creating your diagram</p>
         </div>
       )}
     </div>
   );
 };
-
-export default DiagramCanvas;
