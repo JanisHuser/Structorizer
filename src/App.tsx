@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DiagramCanvas } from './components/DiagramCanvas';
 import { ElementPalette } from './components/ElementPalette';
 import { CodeView } from './components/CodeView';
