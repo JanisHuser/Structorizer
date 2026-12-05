@@ -97,8 +97,8 @@
       "requirements": [
         "REQ-3"
       ],
-      "status": "active",
-      "rounds": 0,
+      "status": "done",
+      "rounds": 1,
       "carried": [],
       "branch": "loopsmith-ai/sprint-3/algorithm-simulation-with-execution-trac"
     },

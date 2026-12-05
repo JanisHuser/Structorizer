@@ -2095,7 +2095,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -2135,6 +2135,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ]
   },
@@ -2156,7 +2162,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -2190,6 +2196,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ]
   },
@@ -2210,7 +2222,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2264,6 +2276,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ]
   },
@@ -2284,7 +2302,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2338,6 +2356,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ]
   },
@@ -2358,7 +2382,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2412,6 +2436,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ]
   },
@@ -2432,7 +2462,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2522,6 +2552,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ],
     "branch": "loopsmith-ai/ticket-25/implement-simulation-state-management"
@@ -2546,7 +2582,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-21",
     "links": [],
@@ -2600,6 +2636,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796473600.2,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 1"
       }
     ],
     "branch": "loopsmith-ai/ticket-26/connect-simulationpanel-ui-to-simulation"

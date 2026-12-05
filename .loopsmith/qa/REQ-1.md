@@ -14,7 +14,7 @@ TAP version 13
 # Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
 ok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
   ---
-  duration_ms: 2.657045
+  duration_ms: 2.261332
   ...
 1..1
 # tests 1
@@ -24,7 +24,7 @@ ok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 96.596797
+# duration_ms 92.82475
 
 ```
 

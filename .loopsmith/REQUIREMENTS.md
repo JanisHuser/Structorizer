@@ -82,7 +82,7 @@ Part of: US-2
 Check: `cd /workspace && node --test .loopsmith/acceptance/req_2.test.mjs`
 
 ## REQ-3: Simulate algorithm execution
-*functional · must · automated · ⏳ not verified*
+*functional · must · automated · ✅ verified*
 
 Users can run and step through diagrams to see how they execute with variable tracking.
 

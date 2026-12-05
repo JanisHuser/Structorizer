@@ -6,7 +6,7 @@ Iteration 6 · status **verifying**
 |---|---|---|---|---|
 | REQ-1 | Create NS diagrams visually | pass | pass | ✅ |
 | REQ-2 | Generate code from diagrams | pass | pass | ✅ |
-| REQ-3 | Simulate algorithm execution | — | — | ⏳ |
+| REQ-3 | Simulate algorithm execution | pass | pass | ✅ |
 | REQ-4 | Save and load projects | — | — | ⏳ |
 | REQ-5 | Browser Compatibility | — | — | ⏳ |
 | REQ-6 | Client-Side Only Operation | — | — | ⏳ |
@@ -23,8 +23,8 @@ Iteration 6 · status **verifying**
 
 - ✅ S0 Architecture: Walking skeleton of Structorizer with core components and structure
 - ✅ S1 Core diagram creation functionality with drag-and-drop elements (US-1)
-- ▶ S2 Code generation from diagrams in Java and Python (US-2)
-- ⬜ S3 Algorithm simulation with execution tracking (US-3)
+- ✅ S2 Code generation from diagrams in Java and Python (US-2)
+- ▶ S3 Algorithm simulation with execution tracking (US-3)
 - ⬜ S4 Project persistence and management (US-4)
 
 ## Gates
@@ -34,14 +34,14 @@ Iteration 6 · status **verifying**
 | tests | ✅ pass | `npm test` · coverage 100.0% |
 | run | ✅ pass | started, ready, smoke passed |
 | structure | ✅ pass | gate report · 0 new / 6 violations |
-| quality | ❌ fail | gate report · 17 new / 1122 findings |
+| quality | ❌ fail | gate report · 20 new / 1124 findings |
 
 ### Quality goals
 
 | Goal | Target | Actual | |
 |---|---|---|---|
 | Lint + format errors | <= 0 | 5 | ❌  |
-| Type errors | 0 | 7 | ❌  |
+| Type errors | 0 | 9 | ❌  |
 | Functions over complexity | 0 (max 10) | 0 | ✅  |
 | Functions too long | 0 (max 60 lines) | 0 | ✅  |
 | Files too long | 0 (max 500 lines) | 0 | ✅  |
@@ -62,8 +62,9 @@ Iteration 6 · status **verifying**
 - iteration 4: 1 passed, failing: REQ-2
 - iteration 5: 1 passed, failing: REQ-2
 - iteration 6: 2 passed, failing: none
+- iteration 6: 3 passed, failing: none
 
 ## Token usage
 
-1489 LLM calls · 14'961'948 prompt + 208'245 completion tokens · 166.8 min · est. cost 0.2502 CHF
+1923 LLM calls · 19'550'280 prompt + 288'486 completion tokens · 215.3 min · est. cost 0.323 CHF
 

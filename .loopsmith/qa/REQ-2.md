@@ -16,22 +16,22 @@ TAP version 13
 # Subtest: REQ-2: Generate code from diagrams - Service structure exists
 ok 1 - REQ-2: Generate code from diagrams - Service structure exists
   ---
-  duration_ms: 1.059596
+  duration_ms: 1.190706
   ...
 # Subtest: REQ-2: Generate code from diagrams - Component structure exists
 ok 2 - REQ-2: Generate code from diagrams - Component structure exists
   ---
-  duration_ms: 0.217634
+  duration_ms: 0.230599
   ...
 # Subtest: REQ-2: Generate code from diagrams - Language support
 ok 3 - REQ-2: Generate code from diagrams - Language support
   ---
-  duration_ms: 0.169512
+  duration_ms: 0.170574
   ...
 # Subtest: REQ-2: Generate code from diagrams - Diagram structure capability
 ok 4 - REQ-2: Generate code from diagrams - Diagram structure capability
   ---
-  duration_ms: 0.218155
+  duration_ms: 0.256197
   ...
 1..4
 # tests 4
@@ -41,7 +41,7 @@ ok 4 - REQ-2: Generate code from diagrams - Diagram structure capability
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 97.11327
+# duration_ms 99.759623
 
 ```
 
