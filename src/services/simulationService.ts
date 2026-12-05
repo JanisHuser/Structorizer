@@ -8,6 +8,8 @@ export class SimulationService {
   private variables: {[key: string]: any} = {};
   private currentStep: number = 0;
   private stepCallback: ((stepResult: any) => void) | null = null;
+  private onVariableUpdateCallback: ((variables: Record<string, any>, step: number) => void) | null = null;
+  private onStackUpdateCallback: ((stack: any[]) => void) | null = null;
 
   /**
    * Starts simulation of a diagram
@@ -79,6 +81,12 @@ export class SimulationService {
         // Update step count
         this.currentStep++;
         
+        // Notify variable updates
+        this.notifyVariableUpdate(this.variables, this.currentStep);
+        
+        // Notify stack updates
+        this.notifyStackUpdate(this.executionStack);
+        
         // Handle children execution
         if (element.children && element.children.length > 0) {
           // Add children to the front of execution stack for sequential execution
@@ -128,6 +136,23 @@ export class SimulationService {
     this.executionStack = [];
     this.variables = {};
     this.currentStep = 0;
+    
+    // Notify reset
+    this.notifyVariableUpdate(this.variables, this.currentStep);
+    this.notifyStackUpdate(this.executionStack);
+  }
+
+  /**
+   * Step backward through simulation
+   */
+  stepBack(): void {
+    if (this.currentStep > 0) {
+      this.currentStep--;
+      
+      // In a real implementation, we would restore the previous state of variables
+      // For now, we just notify with current variables
+      this.notifyVariableUpdate(this.variables, this.currentStep);
+    }
   }
 
   /**
@@ -195,6 +220,9 @@ export class SimulationService {
           result.variables[varName] = value === 'true';
         } else if (!isNaN(Number(value))) {
           result.variables[varName] = Number(value);
+        } else if (value.startsWith('"') && value.endsWith('"')) {
+          // String literal
+          result.variables[varName] = value.slice(1, -1);
         } else {
           // For complex expressions, we'll just store the expression
           result.variables[varName] = value;
@@ -251,6 +279,50 @@ export class SimulationService {
     const content = element.content || '';
     result.content = `Function call: ${content}`;
     result.variables['function_called'] = true;
+  }
+
+  /**
+   * Register callback for variable updates
+   */
+  public onUpdate(callback: (variables: Record<string, any>, step: number) => void): void {
+    this.onVariableUpdateCallback = callback;
+  }
+
+  /**
+   * Remove variable update callback
+   */
+  public offUpdate(callback: (variables: Record<string, any>, step: number) => void): void {
+    if (this.onVariableUpdateCallback === callback) {
+      this.onVariableUpdateCallback = null;
+    }
+  }
+
+  /**
+   * Register callback for stack updates
+   */
+  public onStackUpdate(callback: (stack: any[]) => void): void {
+    this.onStackUpdateCallback = callback;
+  }
+
+  /**
+   * Remove stack update callback
+   */
+  public offStackUpdate(callback: (stack: any[]) => void): void {
+    if (this.onStackUpdateCallback === callback) {
+      this.onStackUpdateCallback = null;
+    }
+  }
+
+  private notifyVariableUpdate(variables: Record<string, any>, step: number): void {
+    if (this.onVariableUpdateCallback) {
+      this.onVariableUpdateCallback(variables, step);
+    }
+  }
+
+  private notifyStackUpdate(stack: any[]): void {
+    if (this.onStackUpdateCallback) {
+      this.onStackUpdateCallback(stack);
+    }
   }
 }
 

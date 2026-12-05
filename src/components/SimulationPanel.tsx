@@ -44,27 +44,32 @@ const SimulationPanel: React.FC<SimulationPanelProps> = ({
 
   const handleRun = () => {
     if (diagramElements && diagramElements.length > 0) {
-      simulationService.start(diagramElements);
+      simulationService.startSimulation(diagramElements);
       setIsRunning(true);
     }
   };
 
   const handlePause = () => {
-    simulationService.pause();
+    simulationService.pauseSimulation();
     setIsRunning(false);
   };
 
   const handleResume = () => {
-    simulationService.resume();
+    simulationService.resumeSimulation();
     setIsRunning(true);
   };
 
   const handleStep = () => {
-    simulationService.step();
+    // For step-by-step execution, we need to call nextStep
+    if (diagramElements && diagramElements.length > 0) {
+      simulationService.nextStep().then(() => {
+        // The service handles the update internally
+      });
+    }
   };
 
   const handleReset = () => {
-    simulationService.reset();
+    simulationService.resetSimulation();
     setCurrentStep(0);
     setVariables({});
   };
@@ -105,7 +110,7 @@ const SimulationPanel: React.FC<SimulationPanelProps> = ({
         <h3>Execution Stack</h3>
         <ul>
           {executionStack.map((item, index) => (
-            <li key={index}>{item}</li>
+            <li key={index}>{item.type || item}</li>
           ))}
         </ul>
       </div>
