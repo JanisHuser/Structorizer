@@ -2390,14 +2390,14 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "in_progress",
+    "status": "assigned",
     "key": "",
     "parent": "TKT-20",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-25",
+    "assignee": "worker-1",
     "attempts": 1,
     "waiting_on": "",
     "history": [
@@ -2442,8 +2442,21 @@
         "status": "in_progress",
         "by": "builder:TKT-25",
         "note": ""
+      },
+      {
+        "t": 1796472412.2,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": "worker stopped; taken again"
+      },
+      {
+        "t": 1796472412.2,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
       }
-    ]
+    ],
+    "branch": "loopsmith-ai/ticket-25/implement-simulation-state-management"
   },
   {
     "id": "TKT-26",
