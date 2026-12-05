@@ -776,14 +776,14 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-10",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -792,6 +792,24 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
+      },
+      {
+        "t": 1796465464.1,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796465464.1,
+        "status": "in_progress",
+        "by": "builder:TKT-10",
+        "note": ""
       }
     ]
   },
@@ -814,7 +832,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "ready",
     "key": "",
     "parent": "",
     "links": [],
@@ -830,6 +848,12 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
       }
     ]
   },
@@ -852,7 +876,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "backlog",
+    "status": "ready",
     "key": "",
     "parent": "",
     "links": [],
@@ -868,6 +892,12 @@
         "status": "backlog",
         "by": "scrum-master",
         "note": "created"
+      },
+      {
+        "t": 1796465464.1,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": ""
       }
     ]
   },
