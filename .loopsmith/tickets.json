@@ -2095,7 +2095,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
@@ -2129,6 +2129,12 @@
         "status": "review",
         "by": "scrum-master",
         "note": "all sub-tasks delivered"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -2150,7 +2156,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "ready",
+    "status": "qa",
     "key": "",
     "parent": "",
     "links": [],
@@ -2172,6 +2178,18 @@
         "status": "ready",
         "by": "scrum-master",
         "note": ""
+      },
+      {
+        "t": 1796473545.5,
+        "status": "review",
+        "by": "scrum-master",
+        "note": "all sub-tasks delivered"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -2192,7 +2210,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2240,6 +2258,12 @@
         "status": "review",
         "by": "builder:TKT-22",
         "note": "I have successfully implemented the algorithm simulation feature for Structorizer (REQ-3) as requested in ticket TKT-22. \n\n## What was implemented:\n\n1. **Enhanced Simulation Service** (`src/services/simulationService.ts`):\n   - Full diagram execution logic with proper state management\n   - Step-by-s"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -2260,7 +2284,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2308,6 +2332,12 @@
         "status": "review",
         "by": "builder:TKT-23",
         "note": "I have successfully implemented the variable tracking and management functionality for algorithm simulation as required in ticket TKT-23. Here's what was accomplished:\n\n## Key Changes Made:\n\n1. **Enhanced Simulation Service (`src/services/simulationService.ts`)**:\n   - Added comprehensive variable t"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -2328,7 +2358,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2376,6 +2406,12 @@
         "status": "review",
         "by": "builder:TKT-24",
         "note": "I have successfully implemented input/output operation handling for algorithm simulation as required by TKT-24 (REQ-3). \n\n## Changes Made\n\n**Enhanced Simulation Service (`src/services/simulationService.ts`)**:\n- Added proper detection and handling of input/output operations in instruction elements\n-"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ]
   },
@@ -2396,7 +2432,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "TKT-20",
     "links": [],
@@ -2480,6 +2516,12 @@
         "status": "review",
         "by": "builder:TKT-25",
         "note": "I have successfully implemented the simulation state management feature for algorithm execution simulation (REQ-3) as requested in ticket TKT-25. \n\n## Changes Made\n\n1. **Fixed Simulation Service Issues**: Corrected a syntax error in `src/services/simulationService.ts` that was preventing proper comp"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ],
     "branch": "loopsmith-ai/ticket-25/implement-simulation-state-management"
@@ -2504,7 +2546,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "review",
+    "status": "qa",
     "key": "",
     "parent": "TKT-21",
     "links": [],
@@ -2552,6 +2594,12 @@
         "status": "review",
         "by": "builder:TKT-26",
         "note": "I have successfully implemented the feature to connect the SimulationPanel UI to the simulation service as required by ticket TKT-26 (REQ-3). \n\n## Changes Made:\n\n1. **Fixed SimulationPanel Component**: Updated `src/components/SimulationPanel.tsx` to properly connect with the simulation service\n2. **"
+      },
+      {
+        "t": 1796473545.5,
+        "status": "qa",
+        "by": "scrum-master",
+        "note": "implementation package to QA"
       }
     ],
     "branch": "loopsmith-ai/ticket-26/connect-simulationpanel-ui-to-simulation"
