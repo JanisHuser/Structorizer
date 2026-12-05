@@ -164,7 +164,7 @@ export const App: React.FC = () => {
         )}
         
         {activeTab === 'simulation' && (
-          <SimulationPanel />
+          <SimulationPanel diagramElements={diagramElements} />
         )}
         
         {activeTab === 'project' && (

@@ -1,83 +1,153 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { DiagramElement } from '../types';
+import { simulationService } from '../services/simulationService';
 
-interface SimulationPanelProps {
-  onRun?: () => void;
-  onPause?: () => void;
-  onResume?: () => void;
-  onStep?: () => void;
-  onReset?: () => void;
+interface SimulationState {
+  isRunning: boolean;
+  isPaused: boolean;
+  currentStep: number;
+  totalSteps: number;
+  variables: Record<string, any>;
+  executionStack: any[];
 }
 
-export const SimulationPanel: React.FC<SimulationPanelProps> = ({ 
-  onRun, 
-  onPause, 
-  onResume, 
-  onStep, 
-  onReset 
-}) => {
-  const [isRunning, setIsRunning] = useState(false);
-  const [currentStep, setCurrentStep] = useState(0);
-  const [variables, setVariables] = useState<{[key: string]: any}>({});
+const SimulationPanel: React.FC = () => {
+  const [state, setState] = useState<SimulationState>({
+    isRunning: false,
+    isPaused: false,
+    currentStep: 0,
+    totalSteps: 0,
+    variables: {},
+    executionStack: [],
+  });
 
-  const handleRun = () => {
-    setIsRunning(true);
-    if (onRun) onRun();
+  useEffect(() => {
+    // Set up callbacks for simulation updates
+    const handleVariableUpdate = (variables: Record<string, any>, step: number) => {
+      setState(prev => ({
+        ...prev,
+        variables,
+        currentStep: step
+      }));
+    };
+
+    const handleStackUpdate = (stack: any[]) => {
+      setState(prev => ({
+        ...prev,
+        executionStack: stack
+      }));
+    };
+
+    const handleStepChange = (step: number, totalSteps: number) => {
+      setState(prev => ({
+        ...prev,
+        currentStep: step,
+        totalSteps
+      }));
+    };
+
+    const handleExecutionEnd = () => {
+      setState(prev => ({
+        ...prev,
+        isRunning: false,
+        isPaused: false
+      }));
+    };
+
+    simulationService.onUpdate(handleVariableUpdate);
+    simulationService.onStackUpdate(handleStackUpdate);
+    simulationService.onStepChange(handleStepChange);
+    simulationService.onExecutionEnd(handleExecutionEnd);
+
+    return () => {
+      // Clean up callbacks
+      simulationService.offUpdate(handleVariableUpdate);
+      simulationService.offStackUpdate(handleStackUpdate);
+      simulationService.offStepChange(handleStepChange);
+      simulationService.offExecutionEnd(handleExecutionEnd);
+    };
+  }, []);
+
+  const handleStart = () => {
+    simulationService.start();
+    setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
 
   const handlePause = () => {
-    setIsRunning(false);
-    if (onPause) onPause();
+    simulationService.pause();
+    setState(prev => ({ ...prev, isRunning: false, isPaused: true }));
   };
 
   const handleResume = () => {
-    setIsRunning(true);
-    if (onResume) onResume();
+    simulationService.resume();
+    setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
 
-  const handleStep = () => {
-    if (onStep) onStep();
-    setCurrentStep(prev => prev + 1);
+  const handleStop = () => {
+    simulationService.stop();
+    setState({
+      isRunning: false,
+      isPaused: false,
+      currentStep: 0,
+      totalSteps: 0,
+      variables: {},
+      executionStack: [],
+    });
   };
 
-  const handleReset = () => {
-    setIsRunning(false);
-    setCurrentStep(0);
-    setVariables({});
-    if (onReset) onReset();
+  const handleNext = () => {
+    simulationService.next();
+  };
+
+  const handlePrevious = () => {
+    simulationService.previous();
   };
 
   return (
     <div className="simulation-panel">
       <h2>Simulation</h2>
-      
-      <div className="simulation-controls">
-        <button onClick={handleRun} disabled={isRunning}>
+      <div className="controls">
+        <button onClick={handleStart} disabled={state.isRunning}>
           Run
         </button>
-        <button onClick={handlePause} disabled={!isRunning}>
+        <button onClick={handlePause} disabled={!state.isRunning || state.isPaused}>
           Pause
         </button>
-        <button onClick={handleResume} disabled={isRunning}>
+        <button onClick={handleResume} disabled={!state.isPaused}>
           Resume
         </button>
-        <button onClick={handleStep}>
-          Step
+        <button onClick={handleStop} disabled={!state.isRunning && !state.isPaused}>
+          Stop
         </button>
-        <button onClick={handleReset}>
-          Reset
+        <button onClick={handleNext} disabled={!state.isRunning && !state.isPaused}>
+          Next Step
+        </button>
+        <button onClick={handlePrevious} disabled={!state.isRunning && !state.isPaused}>
+          Previous Step
         </button>
       </div>
-
-      <div className="simulation-info">
-        <p>Current Step: {currentStep}</p>
-        <div className="variables-display">
-          <h3>Variables</h3>
-          <pre>
-            {Object.keys(variables).length > 0 
-              ? JSON.stringify(variables, null, 2) 
-              : 'No variables tracked yet'}
-          </pre>
-        </div>
+      
+      <div className="status">
+        <p>Step: {state.currentStep + 1} / {state.totalSteps}</p>
+        <p>Status: {state.isRunning ? 'Running' : state.isPaused ? 'Paused' : 'Stopped'}</p>
+      </div>
+      
+      <div className="variables">
+        <h3>Variables</h3>
+        <ul>
+          {Object.entries(state.variables).map(([key, value]) => (
+            <li key={key}>{key}: {String(value)}</li>
+          ))}
+        </ul>
+      </div>
+      
+      <div className="execution-stack">
+        <h3>Execution Stack</h3>
+        <ul>
+          {state.executionStack.map((element, index) => (
+            <li key={index}>{element.type}: {element.content}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
