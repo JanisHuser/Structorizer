@@ -20,7 +20,7 @@
     ],
     "story": "",
     "depends_on": [],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -80,6 +80,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -106,7 +112,7 @@
     "depends_on": [
       "TKT-1"
     ],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -160,6 +166,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -184,7 +196,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -238,6 +250,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -261,7 +279,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -315,6 +333,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -338,7 +362,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -392,6 +416,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -415,7 +445,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "failed",
     "key": "",
     "parent": "",
     "links": [],
@@ -455,6 +485,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "failed",
+        "by": "scrum-master",
+        "note": "sprint ended in qa"
       }
     ]
   },
@@ -478,7 +514,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-6",
     "links": [],
@@ -532,6 +568,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -555,7 +597,7 @@
     "depends_on": [
       "TKT-2"
     ],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "TKT-6",
     "links": [],
@@ -609,6 +651,12 @@
         "status": "qa",
         "by": "scrum-master",
         "note": "implementation package to QA"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -622,7 +670,7 @@
     "requirements": [],
     "story": "",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "gate:tests",
     "parent": "",
     "links": [],
@@ -701,6 +749,12 @@
         "status": "qa",
         "by": "fixer:tests",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796465324.1,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   }
