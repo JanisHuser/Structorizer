@@ -2077,5 +2077,261 @@
         "note": "PASS in QA round 3"
       }
     ]
+  },
+  {
+    "id": "TKT-20",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement simulation engine with execution tracking",
+    "description": "Create the simulationService that handles step-by-step execution of diagrams, variable tracking, and handling input/output operations during simulation. This includes implementing core simulation logic, state management, and variable tracking.",
+    "acceptance": [
+      "Done when simulationService has full implementation for startSimulation, nextStep, pauseSimulation, resumeSimulation, getSimulationState, and resetSimulation",
+      "Done when the service can execute diagrams step-by-step with proper variable tracking",
+      "Done when input/output operations are handled during simulation",
+      "Done when the service maintains execution state properly"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470630.6,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-21",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement SimulationPanel component with control interface",
+    "description": "Implement the simulation panel UI with controls for run, pause, resume, step forward/backward, and variable display during execution. This includes connecting the UI controls to the simulation service functions.",
+    "acceptance": [
+      "Done when SimulationPanel component has all required UI controls (Run, Pause, Resume, Step, Reset)",
+      "Done when UI properly displays current execution step",
+      "Done when UI displays variables during execution",
+      "Done when UI controls are properly connected to simulation service functions",
+      "Done when the panel can handle simulation state changes"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470635.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-22",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement diagram execution logic for simulation",
+    "description": "Implement the core logic for executing different diagram element types (while, doWhile, for, if, switch, instruction, call) during simulation. This includes handling control flow and element-specific execution behavior.",
+    "acceptance": [
+      "Done when all diagram element types can be executed step-by-step",
+      "Done when control flow elements (if, while, for, etc.) are handled correctly",
+      "Done when element-specific behaviors are implemented",
+      "Done when execution follows proper algorithmic logic"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-20",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470640.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-23",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement variable tracking and management",
+    "description": "Create the logic for tracking variables during simulation execution, including variable creation, updates, and scope management. This should handle variable lifecycle during algorithm execution.",
+    "acceptance": [
+      "Done when variables are properly tracked during execution",
+      "Done when variable updates are reflected in the UI",
+      "Done when variable scoping is handled correctly",
+      "Done when variable state is maintained across execution steps"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-20",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470644.8,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-24",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement input/output operation handling",
+    "description": "Add support for handling input and output operations during simulation. This includes managing user prompts for input and displaying output results.",
+    "acceptance": [
+      "Done when input operations can be handled during simulation",
+      "Done when output operations are displayed properly",
+      "Done when user prompts appear when code requires input",
+      "Done when input/output operations don't break execution flow"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-20",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470649.0,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-25",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Implement simulation state management",
+    "description": "Create proper state management for the simulation including execution state tracking, step counting, and maintaining execution context.",
+    "acceptance": [
+      "Done when simulation maintains proper execution state (running, paused, stopped)",
+      "Done when step counting works correctly",
+      "Done when execution context is maintained across steps",
+      "Done when state changes are properly communicated to UI"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-20",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470653.1,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-26",
+    "sprint": "S3",
+    "type": "task",
+    "title": "Connect SimulationPanel UI to simulation service",
+    "description": "Connect the SimulationPanel component's UI controls to the actual simulation service functions, ensuring proper communication between the UI and backend logic.",
+    "acceptance": [
+      "Done when Run button starts simulation",
+      "Done when Pause button pauses execution",
+      "Done when Resume button resumes execution",
+      "Done when Step button executes next step",
+      "Done when Reset button resets simulation",
+      "Done when variables are displayed in UI during execution",
+      "Done when current step is updated in UI"
+    ],
+    "requirements": [
+      "REQ-3"
+    ],
+    "story": "US-3",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "TKT-21",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796470658.0,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
   }
 ]
