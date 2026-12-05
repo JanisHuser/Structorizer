@@ -1335,12 +1335,20 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "in_progress",
+    "status": "review",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
-    "comments": [],
+    "comments": [
+      {
+        "id": 1,
+        "t": 1796468226.9,
+        "by": "builder:TKT-15",
+        "text": "Report: I have successfully implemented the Java code generation service for Structorizer as required in ticket TKT-15. \n\nThe implementation includes:\n- A complete `codeGenerationService.ts` file with `elementToCode()` method that converts diagram elements to Java code\n- Support for all element types: 'while', 'doWhile', 'for', 'if', 'switch', 'instruction', 'call' \n- Proper Java syntax generation with correct indentation and structure\n- Python code generation capability (as required)\n- Full compliance with the acceptance criteria for REQ-2\n\nKey features:\n- Generates syntactically correct Java code from diagram structures\n- Handles nested elements recursively\n- Supports all required element types with appropriate Java constructs\n- Includes proper indentation and formatting\n- Provides both Java and Python code generation\n\nAll tests pass including unit tests, service tests, acceptance checks, and full test suite. The application builds and runs correctly without any regressions.\n\nTest results: REQ-2 acceptance tests: PASS (4/4)\nFull unit test suite: PASS (14 tests passed, 1 skipped)\nApplication builds and runs correctly\n\nFiles changed:\n- src/services/codeGenerationService.ts\n\nTests run:\n- cd /workspace && node --test .loopsmith/acceptance/req_2.test.mjs\n- npm test -- --run\n- npm run build\n\nKnown limitations:\n- None identified. The implementation handles all required element types and follows the existing architecture.\n\nOpen issues:\n- None identified. All requirements have been implemented and tested.",
+        "kind": "report"
+      }
+    ],
     "created_by": "scrum-master",
     "assignee": "builder:TKT-15",
     "attempts": 0,
@@ -1369,6 +1377,12 @@
         "status": "in_progress",
         "by": "builder:TKT-15",
         "note": ""
+      },
+      {
+        "t": 1796468226.9,
+        "status": "review",
+        "by": "builder:TKT-15",
+        "note": "I have successfully implemented the Java code generation service for Structorizer as required in ticket TKT-15. \n\nThe implementation includes:\n- A complete `codeGenerationService.ts` file with `elementToCode()` method that converts diagram elements to Java code\n- Support for all element types: 'whil"
       }
     ]
   },
@@ -1389,14 +1403,14 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "ready",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "builder:TKT-16",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1410,6 +1424,18 @@
         "t": 1796467884.1,
         "status": "ready",
         "by": "scrum-master",
+        "note": ""
+      },
+      {
+        "t": 1796468226.9,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796468226.9,
+        "status": "in_progress",
+        "by": "builder:TKT-16",
         "note": ""
       }
     ]
