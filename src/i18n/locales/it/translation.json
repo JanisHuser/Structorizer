@@ -5,7 +5,8 @@
     "code": "Codice",
     "simulation": "Simulazione",
     "projects": "Progetti",
-    "language": "Lingua"
+    "language": "Lingua",
+    "generateCode": "Genera Codice"
   },
   "elements": {
     "while": "Ciclo While",

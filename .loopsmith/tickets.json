@@ -1335,7 +1335,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1433,6 +1433,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 2: REQ-2"
+      },
+      {
+        "t": 1796470143.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796470143.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1453,7 +1465,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1551,6 +1563,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 2: REQ-2"
+      },
+      {
+        "t": 1796470143.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796470143.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1571,7 +1595,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1669,6 +1693,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 2: REQ-2"
+      },
+      {
+        "t": 1796470143.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796470143.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1689,7 +1725,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1805,6 +1841,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 2: REQ-2"
+      },
+      {
+        "t": 1796470143.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796470143.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   },
@@ -1825,7 +1873,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1948,6 +1996,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 2: REQ-2"
+      },
+      {
+        "t": 1796470143.7,
+        "status": "assigned",
+        "by": "fixer:REQ-2",
+        "note": ""
+      },
+      {
+        "t": 1796470143.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-2",
+        "note": ""
       }
     ]
   }
