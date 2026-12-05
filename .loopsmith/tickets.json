@@ -1230,7 +1230,7 @@
     "requirements": [],
     "story": "",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "gate:tests",
     "parent": "",
     "links": [],
@@ -1309,6 +1309,12 @@
         "status": "qa",
         "by": "fixer:tests",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796467681.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   }

@@ -155,7 +155,7 @@
         "check": {
           "exit": 0,
           "passed": true,
-          "output": "TAP version 13\n# Checking for required files to support NS diagram creation...\n# Supported element types: [ 'while', 'doWhile', 'for', 'if', 'switch', 'instruction', 'call' ]\n# All REQ-1 acceptance criteria verified successfully\n# Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\nok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\n  ---\n  duration_ms: 2.510496\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 94.224607\n"
+          "output": "TAP version 13\n# Checking for required files to support NS diagram creation...\n# Supported element types: [ 'while', 'doWhile', 'for', 'if', 'switch', 'instruction', 'call' ]\n# All REQ-1 acceptance criteria verified successfully\n# Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\nok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop\n  ---\n  duration_ms: 2.477523\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 94.257459\n"
         },
         "verdict": {
           "passed": true,
@@ -166,7 +166,7 @@
           "missing": "",
           "repro_steps": []
         },
-        "iteration": 3,
+        "iteration": 4,
         "outcome": "PASS"
       },
       "passed_review": true,

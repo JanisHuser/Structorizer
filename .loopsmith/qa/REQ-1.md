@@ -1,6 +1,6 @@
 # QA report REQ-1: Create NS diagrams visually
 
-Outcome: **PASS** (iteration 3)
+Outcome: **PASS** (iteration 4)
 
 ## Acceptance check
 
@@ -14,7 +14,7 @@ TAP version 13
 # Subtest: REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
 ok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
   ---
-  duration_ms: 2.510496
+  duration_ms: 2.477523
   ...
 1..1
 # tests 1
@@ -24,7 +24,7 @@ ok 1 - REQ-1: Users can create Nassi-Shneiderman diagrams using drag-and-drop
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 94.224607
+# duration_ms 94.257459
 
 ```
 
