@@ -1317,5 +1317,185 @@
         "note": "PASS in QA round 3"
       }
     ]
+  },
+  {
+    "id": "TKT-15",
+    "sprint": "S2",
+    "type": "task",
+    "title": "Implement Java code generation service",
+    "description": "Implement the generateJavaCode method in codeGenerationService.ts to convert diagram structures to syntactically correct Java code, handling all element types (while, do-while, for, if, switch, instruction, call) with proper indentation and structure.",
+    "acceptance": [
+      "Done when generateJavaCode method properly converts diagram elements to valid Java syntax",
+      "Done when all element types are supported (while, do-while, for, if, switch, instruction, call)",
+      "Done when generated code has proper indentation and structure matching the diagram elements",
+      "Done when the method handles nested elements correctly"
+    ],
+    "requirements": [
+      "REQ-2"
+    ],
+    "story": "US-2",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796467856.2,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-16",
+    "sprint": "S2",
+    "type": "task",
+    "title": "Implement Python code generation service",
+    "description": "Extend the codeGenerationService to generate syntactically correct Python code from diagrams, ensuring proper indentation and structure matching the diagram elements. This should implement the generatePythonCode method.",
+    "acceptance": [
+      "Done when generatePythonCode method properly converts diagram elements to valid Python syntax",
+      "Done when all element types are supported (while, do-while, for, if, switch, instruction, call)",
+      "Done when generated code has proper indentation and structure matching the diagram elements",
+      "Done when the method handles nested elements correctly"
+    ],
+    "requirements": [
+      "REQ-2"
+    ],
+    "story": "US-2",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796467861.0,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-17",
+    "sprint": "S2",
+    "type": "task",
+    "title": "Implement elementToCode conversion function",
+    "description": "Implement the elementToCode method in codeGenerationService.ts that converts individual diagram elements to their code representation. This function should handle all element types and be called by both generateJavaCode and generatePythonCode methods.",
+    "acceptance": [
+      "Done when elementToCode method properly converts each diagram element type to its code representation",
+      "Done when the method handles nested children correctly for compound elements",
+      "Done when all element types are supported (while, do-while, for, if, switch, instruction, call)",
+      "Done when the function returns properly formatted code strings with correct syntax"
+    ],
+    "requirements": [
+      "REQ-2"
+    ],
+    "story": "US-2",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796467866.1,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-18",
+    "sprint": "S2",
+    "type": "task",
+    "title": "Integrate code generation with UI components",
+    "description": "Connect the codeGenerationService to the CodeView component so that when a diagram is generated, the Java and Python code can be displayed in their respective tabs. This involves updating the App.tsx to call the service and pass results to CodeView.",
+    "acceptance": [
+      "Done when CodeView component receives generated Java and Python code from codeGenerationService",
+      "Done when the UI displays both Java and Python code in separate tabs",
+      "Done when the user can switch between Java and Python views",
+      "Done when the code is displayed with proper formatting"
+    ],
+    "requirements": [
+      "REQ-2"
+    ],
+    "story": "US-2",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796467871.1,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-19",
+    "sprint": "S2",
+    "type": "task",
+    "title": "Add code generation menu option",
+    "description": "Add a 'Generate Code' option to the application menu that triggers the code generation process and displays the results in the CodeView panel.",
+    "acceptance": [
+      "Done when there is a 'Generate Code' menu option available in the UI",
+      "Done when clicking the menu option calls the codeGenerationService",
+      "Done when generated code appears in the CodeView panel",
+      "Done when the menu option is accessible from the main application interface"
+    ],
+    "requirements": [
+      "REQ-2"
+    ],
+    "story": "US-2",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796467875.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
   }
 ]
