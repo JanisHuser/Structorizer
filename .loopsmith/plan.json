@@ -97,9 +97,10 @@
       "requirements": [
         "REQ-3"
       ],
-      "status": "active",
-      "rounds": 0,
-      "carried": []
+      "status": "done",
+      "rounds": 1,
+      "carried": [],
+      "branch": "loopsmith-ai/sprint-3/algorithm-simulation-with-execution-trac"
     },
     {
       "id": "S4",
@@ -260,7 +261,7 @@
         "REQ-3"
       ],
       "sprint": "S3",
-      "done": false
+      "done": true
     },
     {
       "id": "T14",
@@ -270,7 +271,7 @@
         "REQ-3"
       ],
       "sprint": "S3",
-      "done": false
+      "done": true
     },
     {
       "id": "T15",

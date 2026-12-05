@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { DiagramElement } from '../types';
 import { simulationService } from '../services/simulationService';
 
+interface SimulationPanelProps {
+  diagramElements: DiagramElement[];
+}
+
 interface SimulationState {
   isRunning: boolean;
   isPaused: boolean;
@@ -11,7 +15,7 @@ interface SimulationState {
   executionStack: any[];
 }
 
-const SimulationPanel: React.FC = () => {
+const SimulationPanel: React.FC<SimulationPanelProps> = ({ diagramElements }) => {
   const [state, setState] = useState<SimulationState>({
     isRunning: false,
     isPaused: false,
@@ -22,6 +26,9 @@ const SimulationPanel: React.FC = () => {
   });
 
   useEffect(() => {
+    // Initialize the simulation service with diagram elements when component mounts
+    simulationService.initialize(diagramElements);
+    
     // Set up callbacks for simulation updates
     const handleVariableUpdate = (variables: Record<string, any>, step: number) => {
       setState(prev => ({
@@ -66,9 +73,9 @@ const SimulationPanel: React.FC = () => {
       simulationService.offStepChange(handleStepChange);
       simulationService.offExecutionEnd(handleExecutionEnd);
     };
-  }, []);
+  }, [diagramElements]);
 
-  const handleStart = () => {
+  const handleRun = () => {
     simulationService.start();
     setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
@@ -81,6 +88,18 @@ const SimulationPanel: React.FC = () => {
   const handleResume = () => {
     simulationService.resume();
     setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
+  };
+
+  const handleReset = () => {
+    // Re-initialize the simulation service with diagram elements
+    simulationService.initialize(diagramElements);
+    setState(prev => ({ 
+      ...prev, 
+      isRunning: false, 
+      isPaused: false,
+      currentStep: 0,
+      variables: {}
+    }));
   };
 
   const handleStop = () => {
@@ -107,7 +126,7 @@ const SimulationPanel: React.FC = () => {
     <div className="simulation-panel">
       <h2>Simulation</h2>
       <div className="controls">
-        <button onClick={handleStart} disabled={state.isRunning}>
+        <button onClick={handleRun} disabled={state.isRunning}>
           Run
         </button>
         <button onClick={handlePause} disabled={!state.isRunning || state.isPaused}>
@@ -132,7 +151,7 @@ const SimulationPanel: React.FC = () => {
         <p>Status: {state.isRunning ? 'Running' : state.isPaused ? 'Paused' : 'Stopped'}</p>
       </div>
       
-      <div className="variables">
+      <div className="variables-display">
         <h3>Variables</h3>
         <ul>
           {Object.entries(state.variables).map(([key, value]) => (
