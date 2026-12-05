@@ -1,49 +1,72 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { DiagramElement } from '../types';
+import { simulationService } from '../services/simulationService';
 
 interface SimulationPanelProps {
-  onRun?: () => void;
-  onPause?: () => void;
-  onResume?: () => void;
-  onStep?: () => void;
-  onReset?: () => void;
+  diagramElements?: DiagramElement[];
+  onSimulationStart?: () => void;
+  onSimulationStep?: () => void;
+  onSimulationPause?: () => void;
+  onSimulationReset?: () => void;
 }
 
-export const SimulationPanel: React.FC<SimulationPanelProps> = ({ 
-  onRun, 
-  onPause, 
-  onResume, 
-  onStep, 
-  onReset 
+const SimulationPanel: React.FC<SimulationPanelProps> = ({ 
+  diagramElements,
+  onSimulationStart,
+  onSimulationStep,
+  onSimulationPause,
+  onSimulationReset
 }) => {
   const [isRunning, setIsRunning] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
-  const [variables, setVariables] = useState<{[key: string]: any}>({});
+  const [variables, setVariables] = useState<Record<string, any>>({});
+  const [executionStack, setExecutionStack] = useState<any[]>([]);
+
+  useEffect(() => {
+    // Listen to simulation service updates
+    const updateHandler = (updatedVariables: Record<string, any>, step: number) => {
+      setVariables(updatedVariables);
+      setCurrentStep(step);
+    };
+
+    const stackUpdateHandler = (stack: any[]) => {
+      setExecutionStack(stack);
+    };
+
+    simulationService.onUpdate(updateHandler);
+    simulationService.onStackUpdate(stackUpdateHandler);
+
+    return () => {
+      simulationService.offUpdate(updateHandler);
+      simulationService.offStackUpdate(stackUpdateHandler);
+    };
+  }, []);
 
   const handleRun = () => {
-    setIsRunning(true);
-    if (onRun) onRun();
+    if (diagramElements && diagramElements.length > 0) {
+      simulationService.start(diagramElements);
+      setIsRunning(true);
+    }
   };
 
   const handlePause = () => {
+    simulationService.pause();
     setIsRunning(false);
-    if (onPause) onPause();
   };
 
   const handleResume = () => {
+    simulationService.resume();
     setIsRunning(true);
-    if (onResume) onResume();
   };
 
   const handleStep = () => {
-    if (onStep) onStep();
-    setCurrentStep(prev => prev + 1);
+    simulationService.step();
   };
 
   const handleReset = () => {
-    setIsRunning(false);
+    simulationService.reset();
     setCurrentStep(0);
     setVariables({});
-    if (onReset) onReset();
   };
 
   return (
@@ -51,33 +74,40 @@ export const SimulationPanel: React.FC<SimulationPanelProps> = ({
       <h2>Simulation</h2>
       
       <div className="simulation-controls">
-        <button onClick={handleRun} disabled={isRunning}>
-          Run
-        </button>
-        <button onClick={handlePause} disabled={!isRunning}>
-          Pause
-        </button>
-        <button onClick={handleResume} disabled={isRunning}>
-          Resume
-        </button>
-        <button onClick={handleStep}>
+        {!isRunning ? (
+          <button onClick={handleRun} disabled={!diagramElements || diagramElements.length === 0}>
+            Run
+          </button>
+        ) : (
+          <button onClick={handlePause}>
+            Pause
+          </button>
+        )}
+        <button onClick={handleStep} disabled={!isRunning}>
           Step
         </button>
+        {isRunning && (
+          <button onClick={handleResume}>
+            Resume
+          </button>
+        )}
         <button onClick={handleReset}>
           Reset
         </button>
       </div>
 
-      <div className="simulation-info">
-        <p>Current Step: {currentStep}</p>
-        <div className="variables-display">
-          <h3>Variables</h3>
-          <pre>
-            {Object.keys(variables).length > 0 
-              ? JSON.stringify(variables, null, 2) 
-              : 'No variables tracked yet'}
-          </pre>
-        </div>
+      <div className="variables-display">
+        <h3>Variables</h3>
+        <pre>{JSON.stringify(variables, null, 2)}</pre>
+      </div>
+
+      <div className="execution-stack">
+        <h3>Execution Stack</h3>
+        <ul>
+          {executionStack.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
