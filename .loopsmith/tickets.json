@@ -757,5 +757,160 @@
         "note": "PASS in QA round 3"
       }
     ]
+  },
+  {
+    "id": "TKT-10",
+    "sprint": "S1",
+    "type": "task",
+    "title": "Implement ElementPalette component with drag-and-drop support",
+    "description": "Create the ElementPalette component that displays available diagram elements (while, do-while, for, if, switch, instruction, call) and implement drag-and-drop functionality using HTML5 API. This component should be fully integrated with the diagramService to handle element creation.",
+    "acceptance": [
+      "ElementPalette component is implemented with all required element types",
+      "Drag-and-drop functionality works using HTML5 API",
+      "Elements can be dragged from palette to canvas",
+      "Component is properly styled and positioned in the UI",
+      "Each element type has appropriate label and visual representation"
+    ],
+    "requirements": [
+      "REQ-1"
+    ],
+    "story": "US-1",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796465437.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-11",
+    "sprint": "S1",
+    "type": "task",
+    "title": "Implement DiagramCanvas component with drop targets",
+    "description": "Create the main canvas area where elements can be dropped from the palette. Implement element positioning, nesting capabilities, and visual feedback during drag operations. This component should handle element placement and rendering on the canvas.",
+    "acceptance": [
+      "DiagramCanvas component is implemented with proper drop targets",
+      "Elements appear in correct position on canvas when dropped",
+      "Visual feedback is provided during drag operations",
+      "Canvas handles element positioning correctly",
+      "Component properly renders diagram elements with their types and content",
+      "Empty canvas state is displayed appropriately"
+    ],
+    "requirements": [
+      "REQ-1"
+    ],
+    "story": "US-1",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796465442.2,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-12",
+    "sprint": "S1",
+    "type": "task",
+    "title": "Create diagram data structure and service",
+    "description": "Design the DiagramElement type and implement diagramService to manage diagram structure, element creation, nesting, and serialization/deserialization of diagrams. This service will be the core of diagram management.",
+    "acceptance": [
+      "DiagramElement type is properly defined in types/index.ts",
+      "diagramService is implemented with full CRUD operations for elements",
+      "Service supports creating, adding, removing, and updating elements",
+      "Nesting functionality works correctly for placing elements inside other elements",
+      "Service handles serialization/deserialization of diagrams",
+      "All methods are properly typed and documented"
+    ],
+    "requirements": [
+      "REQ-1"
+    ],
+    "story": "US-1",
+    "depends_on": [],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796465447.4,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
+  },
+  {
+    "id": "TKT-13",
+    "sprint": "S1",
+    "type": "task",
+    "title": "Integrate drag-and-drop functionality between palette and canvas",
+    "description": "Connect the ElementPalette and DiagramCanvas components to enable full drag-and-drop functionality. This ticket ensures that elements can be dragged from the palette and dropped onto the canvas, with proper handling of element creation and positioning.",
+    "acceptance": [
+      "Elements can be dragged from ElementPalette to DiagramCanvas",
+      "Elements are properly created in the diagram structure when dropped",
+      "Canvas displays elements in correct positions",
+      "Element types are preserved during drag-and-drop operations",
+      "UI provides visual feedback during drag operations",
+      "All elements appear correctly on canvas after being dropped"
+    ],
+    "requirements": [
+      "REQ-1"
+    ],
+    "story": "US-1",
+    "depends_on": [
+      "TKT-10",
+      "TKT-11",
+      "TKT-12"
+    ],
+    "status": "backlog",
+    "key": "",
+    "parent": "",
+    "links": [],
+    "reopens": 0,
+    "comments": [],
+    "created_by": "scrum-master",
+    "assignee": "",
+    "attempts": 0,
+    "waiting_on": "",
+    "history": [
+      {
+        "t": 1796465453.2,
+        "status": "backlog",
+        "by": "scrum-master",
+        "note": "created"
+      }
+    ]
   }
 ]
