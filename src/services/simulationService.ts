@@ -9,7 +9,7 @@ export class SimulationService {
   private variables: Record<string, any> = {};
   private steps: any[] = [];
   private onVariableUpdateCallback: ((variables: Record<string, any>, step: number) => void) | null = null;
-  private onStackUpdateCallback: ((stack: any[]) => void) => void | null = null;
+  private onStackUpdateCallback: ((stack: any[]) => void) | null = null;
   private onStepChangeCallback: ((step: number, totalSteps: number) => void) | null = null;
   private onExecutionEndCallback: (() => void) | null = null;
 

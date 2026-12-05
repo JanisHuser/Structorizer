@@ -2390,14 +2390,14 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "assigned",
+    "status": "in_progress",
     "key": "",
     "parent": "TKT-20",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "scrum-master",
-    "assignee": "worker-1",
+    "assignee": "builder:TKT-25",
     "attempts": 1,
     "waiting_on": "",
     "history": [
@@ -2453,6 +2453,12 @@
         "t": 1796472412.2,
         "status": "assigned",
         "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796472412.3,
+        "status": "in_progress",
+        "by": "builder:TKT-25",
         "note": ""
       }
     ],
