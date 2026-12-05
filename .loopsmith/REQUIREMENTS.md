@@ -79,6 +79,8 @@ Part of: US-2
 - Generated code matches the structure of the diagram elements
 - Generated code compiles/interprets without syntax errors
 
+Check: `cd /workspace && node --test .loopsmith/acceptance/req_2.test.mjs`
+
 ## REQ-3: Simulate algorithm execution
 *functional · must · automated · ⏳ not verified*
 

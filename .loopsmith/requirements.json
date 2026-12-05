@@ -190,7 +190,10 @@
       "verification": "automated",
       "priority": "must",
       "kind": "functional",
-      "check": null,
+      "check": {
+        "command": "cd /workspace && node --test .loopsmith/acceptance/req_2.test.mjs",
+        "description": "Test that code generation functionality exists with Java and Python support, and that the service and component structures are properly defined to meet the requirements."
+      },
       "result": null,
       "passed_review": false,
       "fail_streak": 0,
