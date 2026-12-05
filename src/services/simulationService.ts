@@ -206,7 +206,29 @@ export class SimulationService {
     // For instruction elements, we can parse and update variables if needed
     const content = element.content || '';
     
-    // Simple variable assignment detection (basic parsing)
+    // Check for input/output operations
+    const lowerContent = content.toLowerCase().trim();
+    
+    // Handle input operations (like "read x", "cin >> x", "input(x)", etc.)
+    if (lowerContent.startsWith('read ') || lowerContent.includes('cin >>') || 
+        lowerContent.includes('input(')) {
+      // For input operations, we'll simulate waiting for user input
+      // In a real implementation, this would prompt the user
+      result.content = `Input operation: ${content}`;
+      result.isWaitingForInput = true;
+      return;
+    }
+    
+    // Handle output operations (like "write x", "cout << x", "output(x)", etc.)
+    if (lowerContent.startsWith('write ') || lowerContent.includes('cout <<') || 
+        lowerContent.includes('output(')) {
+      // For output operations, we'll display the content
+      result.content = `Output operation: ${content}`;
+      result.isOutputOperation = true;
+      return;
+    }
+    
+    // Handle simple variable assignment
     if (content.includes('=')) {
       // Try to extract variable assignments like "x = 5" or "y = x + 1"
       const assignmentMatch = content.match(/(\w+)\s*=\s*(.+)/);
