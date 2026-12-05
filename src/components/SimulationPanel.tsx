@@ -68,7 +68,7 @@ const SimulationPanel: React.FC = () => {
     };
   }, []);
 
-  const handleStart = () => {
+  const handleRun = () => {
     simulationService.start();
     setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
@@ -81,6 +81,17 @@ const SimulationPanel: React.FC = () => {
   const handleResume = () => {
     simulationService.resume();
     setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
+  };
+
+  const handleReset = () => {
+    simulationService.reset();
+    setState(prev => ({ 
+      ...prev, 
+      isRunning: false, 
+      isPaused: false,
+      currentStep: 0,
+      variables: {}
+    }));
   };
 
   const handleStop = () => {
@@ -132,7 +143,7 @@ const SimulationPanel: React.FC = () => {
         <p>Status: {state.isRunning ? 'Running' : state.isPaused ? 'Paused' : 'Stopped'}</p>
       </div>
       
-      <div className="variables">
+      <div className="variables-display">
         <h3>Variables</h3>
         <ul>
           {Object.entries(state.variables).map(([key, value]) => (
