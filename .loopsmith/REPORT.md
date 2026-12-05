@@ -1,6 +1,6 @@
 # Verification report — Structorizer
 
-Iteration 0 · status **verifying**
+Iteration 1 · status **verifying**
 
 | Req | Title | Check | Review | Result |
 |---|---|---|---|---|
@@ -31,21 +31,21 @@ Iteration 0 · status **verifying**
 
 | Gate | Result | Detail |
 |---|---|---|
-| tests | ❌ fail | `npm test` · coverage 100.0% |
+| tests | ❌ fail | `npm test` |
 | run | ✅ pass | started, ready, smoke passed |
 | structure | ✅ pass | gate report · 0 new / 6 violations |
-| quality | ✅ pass | gate report · 0 new / 1130 findings |
+| quality | ❌ fail | gate report · 2 new / 1131 findings |
 
 ### Quality goals
 
 | Goal | Target | Actual | |
 |---|---|---|---|
-| Lint + format errors | <= 0 | 0 | ✅  |
+| Lint + format errors | <= 0 | 2 | ❌  |
 | Type errors | 0 | 0 | ✅  |
 | Functions over complexity | 0 (max 10) | 0 | ✅  |
 | Functions too long | 0 (max 60 lines) | 0 | ✅  |
 | Files too long | 0 (max 500 lines) | 0 | ✅  |
-| Test coverage | >= 70% | 100.0 | ✅  |
+| Test coverage | >= 70% | — | ❌ tests did not produce a coverage report |
 | Duplicated code | <= 3% | 2.6 | ✅  |
 | Security findings (medium+) | 0 | 0 | ✅  |
 | Committed secrets | 0 | 0 | ✅  |
@@ -54,8 +54,9 @@ Iteration 0 · status **verifying**
 ## History
 
 - iteration 0: 0 passed, failing: none
+- iteration 1: 0 passed, failing: none
 
 ## Token usage
 
-422 LLM calls · 4'018'544 prompt + 60'950 completion tokens · 73.5 min · est. cost 0.1102 CHF
+496 LLM calls · 4'937'484 prompt + 67'071 completion tokens · 84.2 min · est. cost 0.1263 CHF
 
