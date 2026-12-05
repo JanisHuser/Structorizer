@@ -1,11 +1,11 @@
 # Verification report — Structorizer
 
-Iteration 5 · status **verifying**
+Iteration 6 · status **verifying**
 
 | Req | Title | Check | Review | Result |
 |---|---|---|---|---|
 | REQ-1 | Create NS diagrams visually | pass | pass | ✅ |
-| REQ-2 | Generate code from diagrams | pass | fail | ❌ |
+| REQ-2 | Generate code from diagrams | pass | pass | ✅ |
 | REQ-3 | Simulate algorithm execution | — | — | ⏳ |
 | REQ-4 | Save and load projects | — | — | ⏳ |
 | REQ-5 | Browser Compatibility | — | — | ⏳ |
@@ -34,14 +34,14 @@ Iteration 5 · status **verifying**
 | tests | ✅ pass | `npm test` · coverage 100.0% |
 | run | ✅ pass | started, ready, smoke passed |
 | structure | ✅ pass | gate report · 0 new / 6 violations |
-| quality | ❌ fail | gate report · 16 new / 1121 findings |
+| quality | ❌ fail | gate report · 17 new / 1122 findings |
 
 ### Quality goals
 
 | Goal | Target | Actual | |
 |---|---|---|---|
 | Lint + format errors | <= 0 | 5 | ❌  |
-| Type errors | 0 | 6 | ❌  |
+| Type errors | 0 | 7 | ❌  |
 | Functions over complexity | 0 (max 10) | 0 | ✅  |
 | Functions too long | 0 (max 60 lines) | 0 | ✅  |
 | Files too long | 0 (max 500 lines) | 0 | ✅  |
@@ -61,8 +61,9 @@ Iteration 5 · status **verifying**
 - iteration 4: 1 passed, failing: none
 - iteration 4: 1 passed, failing: REQ-2
 - iteration 5: 1 passed, failing: REQ-2
+- iteration 6: 2 passed, failing: none
 
 ## Token usage
 
-1401 LLM calls · 14'030'078 prompt + 200'105 completion tokens · 161.7 min · est. cost 0.2426 CHF
+1489 LLM calls · 14'961'948 prompt + 208'245 completion tokens · 166.8 min · est. cost 0.2502 CHF
 

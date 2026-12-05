@@ -1335,7 +1335,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1451,6 +1451,12 @@
         "status": "qa",
         "by": "fixer:REQ-2",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796470478.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -1471,7 +1477,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1587,6 +1593,12 @@
         "status": "qa",
         "by": "fixer:REQ-2",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796470478.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -1607,7 +1619,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1723,6 +1735,12 @@
         "status": "qa",
         "by": "fixer:REQ-2",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796470478.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -1743,7 +1761,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -1877,6 +1895,12 @@
         "status": "qa",
         "by": "fixer:REQ-2",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796470478.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   },
@@ -1897,7 +1921,7 @@
     ],
     "story": "US-2",
     "depends_on": [],
-    "status": "qa",
+    "status": "done",
     "key": "",
     "parent": "",
     "links": [],
@@ -2045,6 +2069,12 @@
         "status": "qa",
         "by": "fixer:REQ-2",
         "note": "fix committed; QA verifies it next round"
+      },
+      {
+        "t": 1796470478.9,
+        "status": "done",
+        "by": "qa",
+        "note": "PASS in QA round 3"
       }
     ]
   }
