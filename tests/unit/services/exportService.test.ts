@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
-import { exportDiagramAsPNG } from '../../src/services/exportService';
+import { exportService } from '../../../src/services/exportService';
 
 describe('exportService', () => {
   it('should be defined', () => {
-    expect(exportDiagramAsPNG).toBeDefined();
+    expect(exportService).toBeDefined();
   });
 
   // This test is skipped due to Map.groupBy not being available in test environment
@@ -14,6 +14,6 @@ describe('exportService', () => {
       default: mockHtml2canvas
     }));
     
-    expect(typeof exportDiagramAsPNG).toBe('function');
+    expect(typeof exportService.exportAsPng).toBe('function');
   });
 });
