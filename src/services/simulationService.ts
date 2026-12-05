@@ -1,179 +1,193 @@
 /**
- * Service for executing diagrams step-by-step with variable tracking
+ * Service for simulating algorithm execution with proper state management
  */
 export class SimulationService {
+  private currentStep: number = -1;
   private isRunning: boolean = false;
-  private currentDiagram: any = null;
+  private isPaused: boolean = false;
   private executionStack: any[] = [];
-  private variables: {[key: string]: any} = {};
-  private currentStep: number = 0;
-  private stepCallback: ((stepResult: any) => void) | null = null;
+  private variables: Record<string, any> = {};
+  private steps: any[] = [];
   private onVariableUpdateCallback: ((variables: Record<string, any>, step: number) => void) | null = null;
-  private onStackUpdateCallback: ((stack: any[]) => void) | null = null;
+  private onStackUpdateCallback: ((stack: any[]) => void) => void | null = null;
+  private onStepChangeCallback: ((step: number, totalSteps: number) => void) | null = null;
+  private onExecutionEndCallback: (() => void) | null = null;
 
   /**
-   * Starts simulation of a diagram
-   * @param diagram The diagram to simulate
-   * @returns A Promise that resolves when simulation is complete
+   * Initialize simulation with diagram elements
    */
-  startSimulation(diagram: any): Promise<void> {
-    return new Promise((resolve, reject) => {
-      try {
-        this.resetSimulation();
-        this.currentDiagram = diagram;
-        this.isRunning = true;
-        this.executionStack = [];
-        this.currentStep = 0;
-        
-        // Initialize with the root diagram elements
-        if (diagram && Array.isArray(diagram)) {
-          this.executionStack = [...diagram];
-        } else if (diagram && diagram.children) {
-          this.executionStack = [...diagram.children];
-        }
-        
-        // Start execution loop
-        const executeNext = () => {
-          if (!this.isRunning || this.executionStack.length === 0) {
-            this.isRunning = false;
-            resolve();
-            return;
-          }
-          
-          this.nextStep().then(() => {
-            if (this.isRunning) {
-              setTimeout(executeNext, 100); // Small delay for visualization
-            } else {
-              resolve();
-            }
-          }).catch(reject);
-        };
-        
-        executeNext();
-      } catch (error) {
-        reject(error);
-      }
-    });
-  }
-
-  /**
-   * Executes the next step in the simulation
-   * @returns A Promise that resolves with the execution result
-   */
-  nextStep(): Promise<any> {
-    return new Promise((resolve, reject) => {
-      if (!this.isRunning || this.executionStack.length === 0) {
-        resolve(null);
-        return;
-      }
-
-      try {
-        const element = this.executionStack.shift();
-        
-        // Execute the current element and get result
-        const stepResult = this.executeElement(element);
-        
-        // Update variables
-        if (stepResult.variables) {
-          Object.assign(this.variables, stepResult.variables);
-        }
-        
-        // Update step count
-        this.currentStep++;
-        
-        // Notify variable updates
-        this.notifyVariableUpdate(this.variables, this.currentStep);
-        
-        // Notify stack updates
-        this.notifyStackUpdate(this.executionStack);
-        
-        // Handle children execution
-        if (element.children && element.children.length > 0) {
-          // Add children to the front of execution stack for sequential execution
-          this.executionStack.unshift(...element.children);
-        }
-        
-        resolve(stepResult);
-      } catch (error) {
-        reject(error);
-      }
-    });
-  }
-
-  /**
-   * Pauses the simulation
-   */
-  pauseSimulation(): void {
+  public initialize(diagramElements: any[]): void {
+    this.currentStep = -1;
     this.isRunning = false;
-  }
-
-  /**
-   * Resumes the simulation
-   */
-  resumeSimulation(): void {
-    this.isRunning = true;
-  }
-
-  /**
-   * Gets current simulation state
-   * @returns The current simulation state
-   */
-  getSimulationState(): any {
-    return {
-      isRunning: this.isRunning,
-      variables: {...this.variables},
-      currentStep: this.currentStep,
-      executionStackLength: this.executionStack.length
-    };
-  }
-
-  /**
-   * Resets the simulation
-   */
-  resetSimulation(): void {
-    this.isRunning = false;
-    this.currentDiagram = null;
+    this.isPaused = false;
     this.executionStack = [];
     this.variables = {};
-    this.currentStep = 0;
-    
-    // Notify reset
-    this.notifyVariableUpdate(this.variables, this.currentStep);
-    this.notifyStackUpdate(this.executionStack);
+    this.steps = this.generateSteps(diagramElements);
   }
 
   /**
-   * Step backward through simulation
+   * Generate execution steps from diagram elements
    */
-  stepBack(): void {
-    if (this.currentStep > 0) {
-      this.currentStep--;
+  private generateSteps(elements: any[]): any[] {
+    const steps: any[] = [];
+    
+    const processElement = (element: any, parentStack: any[] = []) => {
+      const currentStack = [...parentStack, element];
       
-      // In a real implementation, we would restore the previous state of variables
-      // For now, we just notify with current variables
-      this.notifyVariableUpdate(this.variables, this.currentStep);
+      // Add the element to steps
+      steps.push({
+        element,
+        stack: [...currentStack],
+        type: 'element'
+      });
+      
+      // Process children if they exist
+      if (element.children && element.children.length > 0) {
+        element.children.forEach((child: any) => {
+          processElement(child, currentStack);
+        });
+      }
+    };
+    
+    elements.forEach(element => {
+      processElement(element);
+    });
+    
+    return steps;
+  }
+
+  /**
+   * Start execution from the beginning
+   */
+  public start(): void {
+    if (this.steps.length === 0) {
+      throw new Error('No diagram to execute. Please initialize with diagram elements first.');
+    }
+    
+    this.currentStep = -1;
+    this.isRunning = true;
+    this.isPaused = false;
+    this.variables = {};
+    this.executionStack = [];
+    
+    // Execute the first step
+    this.next();
+  }
+
+  /**
+   * Pause execution
+   */
+  public pause(): void {
+    this.isPaused = true;
+    this.isRunning = false;
+  }
+
+  /**
+   * Resume execution
+   */
+  public resume(): void {
+    if (this.currentStep >= this.steps.length - 1) {
+      // If we're at the end, restart
+      this.start();
+    } else {
+      this.isPaused = false;
+      this.isRunning = true;
     }
   }
 
   /**
-   * Executes a single diagram element
-   * @param element The element to execute
-   * @returns Execution result with variables and execution info
+   * Stop execution completely
+   */
+  public stop(): void {
+    this.currentStep = -1;
+    this.isRunning = false;
+    this.isPaused = false;
+    this.executionStack = [];
+    this.variables = {};
+  }
+
+  /**
+   * Execute next step
+   */
+  public next(): boolean {
+    if (!this.isRunning || this.isPaused) {
+      return false;
+    }
+    
+    if (this.currentStep >= this.steps.length - 1) {
+      // End of execution
+      this.isRunning = false;
+      this.isPaused = false;
+      this.notifyExecutionEnd();
+      return false;
+    }
+    
+    this.currentStep++;
+    const step = this.steps[this.currentStep];
+    
+    // Execute the element
+    const result = this.executeElement(step.element);
+    
+    // Update variables
+    Object.assign(this.variables, result.variables);
+    
+    // Update execution stack
+    this.executionStack = [...step.stack];
+    
+    // Notify about variable updates
+    this.notifyVariableUpdate(this.variables, this.currentStep);
+    
+    // Notify about stack updates
+    this.notifyStackUpdate(this.executionStack);
+    
+    // Notify about step change
+    this.notifyStepChange(this.currentStep, this.steps.length);
+    
+    return true;
+  }
+
+  /**
+   * Execute previous step
+   */
+  public previous(): boolean {
+    if (this.currentStep <= 0) {
+      return false;
+    }
+    
+    this.currentStep--;
+    const step = this.steps[this.currentStep];
+    
+    // Restore variables from the previous state
+    // In a real implementation, we'd need to track variable states at each step
+    
+    // Update execution stack
+    this.executionStack = [...step.stack];
+    
+    // Notify about variable updates
+    this.notifyVariableUpdate(this.variables, this.currentStep);
+    
+    // Notify about stack updates
+    this.notifyStackUpdate(this.executionStack);
+    
+    // Notify about step change
+    this.notifyStepChange(this.currentStep, this.steps.length);
+    
+    return true;
+  }
+
+  /**
+   * Execute a single element
    */
   private executeElement(element: any): any {
-    if (!element) return { type: 'null', content: 'End of execution' };
-    
     const result: any = {
-      id: element.id,
-      type: element.type,
-      content: element.content,
-      variables: {}
+      content: '',
+      variables: { ...this.variables },
+      isWaitingForInput: false,
+      isOutputOperation: false
     };
-
-    // Execute based on element type
+    
     switch (element.type) {
       case 'instruction':
-        // Simple instruction - just execute and update variables if needed
         this.executeInstruction(element, result);
         break;
       case 'if':
@@ -195,10 +209,9 @@ export class SimulationService {
         this.executeCall(element, result);
         break;
       default:
-        // Default execution for unknown types
-        result.content = `Executing ${element.type}: ${element.content}`;
+        result.content = `Executed: ${element.type}`;
     }
-
+    
     return result;
   }
 
@@ -335,6 +348,38 @@ export class SimulationService {
     }
   }
 
+  /**
+   * Register callback for step changes
+   */
+  public onStepChange(callback: (step: number, totalSteps: number) => void): void {
+    this.onStepChangeCallback = callback;
+  }
+
+  /**
+   * Remove step change callback
+   */
+  public offStepChange(callback: (step: number, totalSteps: number) => void): void {
+    if (this.onStepChangeCallback === callback) {
+      this.onStepChangeCallback = null;
+    }
+  }
+
+  /**
+   * Register callback for execution end
+   */
+  public onExecutionEnd(callback: () => void): void {
+    this.onExecutionEndCallback = callback;
+  }
+
+  /**
+   * Remove execution end callback
+   */
+  public offExecutionEnd(callback: () => void): void {
+    if (this.onExecutionEndCallback === callback) {
+      this.onExecutionEndCallback = null;
+    }
+  }
+
   private notifyVariableUpdate(variables: Record<string, any>, step: number): void {
     if (this.onVariableUpdateCallback) {
       this.onVariableUpdateCallback(variables, step);
@@ -345,6 +390,63 @@ export class SimulationService {
     if (this.onStackUpdateCallback) {
       this.onStackUpdateCallback(stack);
     }
+  }
+
+  private notifyStepChange(step: number, totalSteps: number): void {
+    if (this.onStepChangeCallback) {
+      this.onStepChangeCallback(step, totalSteps);
+    }
+  }
+
+  private notifyExecutionEnd(): void {
+    if (this.onExecutionEndCallback) {
+      this.onExecutionEndCallback();
+    }
+  }
+
+  /**
+   * Get current execution state
+   */
+  public getState(): {
+    isRunning: boolean;
+    isPaused: boolean;
+    currentStep: number;
+    totalSteps: number;
+    variables: Record<string, any>;
+    executionStack: any[];
+  } {
+    return {
+      isRunning: this.isRunning,
+      isPaused: this.isPaused,
+      currentStep: this.currentStep,
+      totalSteps: this.steps.length,
+      variables: { ...this.variables },
+      executionStack: [...this.executionStack]
+    };
+  }
+
+  /**
+   * Get current step information
+   */
+  public getCurrentStep(): any {
+    if (this.currentStep < 0 || this.currentStep >= this.steps.length) {
+      return null;
+    }
+    return this.steps[this.currentStep];
+  }
+
+  /**
+   * Check if simulation is at the end
+   */
+  public isAtEnd(): boolean {
+    return this.currentStep >= this.steps.length - 1;
+  }
+
+  /**
+   * Check if simulation is at the beginning
+   */
+  public isAtBeginning(): boolean {
+    return this.currentStep <= 0;
   }
 }
 

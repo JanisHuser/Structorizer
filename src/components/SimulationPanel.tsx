@@ -2,115 +2,150 @@ import React, { useState, useEffect } from 'react';
 import { DiagramElement } from '../types';
 import { simulationService } from '../services/simulationService';
 
-interface SimulationPanelProps {
-  diagramElements?: DiagramElement[];
-  onSimulationStart?: () => void;
-  onSimulationStep?: () => void;
-  onSimulationPause?: () => void;
-  onSimulationReset?: () => void;
+interface SimulationState {
+  isRunning: boolean;
+  isPaused: boolean;
+  currentStep: number;
+  totalSteps: number;
+  variables: Record<string, any>;
+  executionStack: any[];
 }
 
-const SimulationPanel: React.FC<SimulationPanelProps> = ({ 
-  diagramElements,
-  onSimulationStart,
-  onSimulationStep,
-  onSimulationPause,
-  onSimulationReset
-}) => {
-  const [isRunning, setIsRunning] = useState(false);
-  const [currentStep, setCurrentStep] = useState(0);
-  const [variables, setVariables] = useState<Record<string, any>>({});
-  const [executionStack, setExecutionStack] = useState<any[]>([]);
+const SimulationPanel: React.FC = () => {
+  const [state, setState] = useState<SimulationState>({
+    isRunning: false,
+    isPaused: false,
+    currentStep: 0,
+    totalSteps: 0,
+    variables: {},
+    executionStack: [],
+  });
 
   useEffect(() => {
-    // Listen to simulation service updates
-    const updateHandler = (updatedVariables: Record<string, any>, step: number) => {
-      setVariables(updatedVariables);
-      setCurrentStep(step);
+    // Set up callbacks for simulation updates
+    const handleVariableUpdate = (variables: Record<string, any>, step: number) => {
+      setState(prev => ({
+        ...prev,
+        variables,
+        currentStep: step
+      }));
     };
 
-    const stackUpdateHandler = (stack: any[]) => {
-      setExecutionStack(stack);
+    const handleStackUpdate = (stack: any[]) => {
+      setState(prev => ({
+        ...prev,
+        executionStack: stack
+      }));
     };
 
-    simulationService.onUpdate(updateHandler);
-    simulationService.onStackUpdate(stackUpdateHandler);
+    const handleStepChange = (step: number, totalSteps: number) => {
+      setState(prev => ({
+        ...prev,
+        currentStep: step,
+        totalSteps
+      }));
+    };
+
+    const handleExecutionEnd = () => {
+      setState(prev => ({
+        ...prev,
+        isRunning: false,
+        isPaused: false
+      }));
+    };
+
+    simulationService.onUpdate(handleVariableUpdate);
+    simulationService.onStackUpdate(handleStackUpdate);
+    simulationService.onStepChange(handleStepChange);
+    simulationService.onExecutionEnd(handleExecutionEnd);
 
     return () => {
-      simulationService.offUpdate(updateHandler);
-      simulationService.offStackUpdate(stackUpdateHandler);
+      // Clean up callbacks
+      simulationService.offUpdate(handleVariableUpdate);
+      simulationService.offStackUpdate(handleStackUpdate);
+      simulationService.offStepChange(handleStepChange);
+      simulationService.offExecutionEnd(handleExecutionEnd);
     };
   }, []);
 
-  const handleRun = () => {
-    if (diagramElements && diagramElements.length > 0) {
-      simulationService.startSimulation(diagramElements);
-      setIsRunning(true);
-    }
+  const handleStart = () => {
+    simulationService.start();
+    setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
 
   const handlePause = () => {
-    simulationService.pauseSimulation();
-    setIsRunning(false);
+    simulationService.pause();
+    setState(prev => ({ ...prev, isRunning: false, isPaused: true }));
   };
 
   const handleResume = () => {
-    simulationService.resumeSimulation();
-    setIsRunning(true);
+    simulationService.resume();
+    setState(prev => ({ ...prev, isRunning: true, isPaused: false }));
   };
 
-  const handleStep = () => {
-    // For step-by-step execution, we need to call nextStep
-    if (diagramElements && diagramElements.length > 0) {
-      simulationService.nextStep().then(() => {
-        // The service handles the update internally
-      });
-    }
+  const handleStop = () => {
+    simulationService.stop();
+    setState({
+      isRunning: false,
+      isPaused: false,
+      currentStep: 0,
+      totalSteps: 0,
+      variables: {},
+      executionStack: [],
+    });
   };
 
-  const handleReset = () => {
-    simulationService.resetSimulation();
-    setCurrentStep(0);
-    setVariables({});
+  const handleNext = () => {
+    simulationService.next();
+  };
+
+  const handlePrevious = () => {
+    simulationService.previous();
   };
 
   return (
     <div className="simulation-panel">
       <h2>Simulation</h2>
+      <div className="controls">
+        <button onClick={handleStart} disabled={state.isRunning}>
+          Run
+        </button>
+        <button onClick={handlePause} disabled={!state.isRunning || state.isPaused}>
+          Pause
+        </button>
+        <button onClick={handleResume} disabled={!state.isPaused}>
+          Resume
+        </button>
+        <button onClick={handleStop} disabled={!state.isRunning && !state.isPaused}>
+          Stop
+        </button>
+        <button onClick={handleNext} disabled={!state.isRunning && !state.isPaused}>
+          Next Step
+        </button>
+        <button onClick={handlePrevious} disabled={!state.isRunning && !state.isPaused}>
+          Previous Step
+        </button>
+      </div>
       
-      <div className="simulation-controls">
-        {!isRunning ? (
-          <button onClick={handleRun} disabled={!diagramElements || diagramElements.length === 0}>
-            Run
-          </button>
-        ) : (
-          <button onClick={handlePause}>
-            Pause
-          </button>
-        )}
-        <button onClick={handleStep} disabled={!isRunning}>
-          Step
-        </button>
-        {isRunning && (
-          <button onClick={handleResume}>
-            Resume
-          </button>
-        )}
-        <button onClick={handleReset}>
-          Reset
-        </button>
+      <div className="status">
+        <p>Step: {state.currentStep + 1} / {state.totalSteps}</p>
+        <p>Status: {state.isRunning ? 'Running' : state.isPaused ? 'Paused' : 'Stopped'}</p>
       </div>
-
-      <div className="variables-display">
+      
+      <div className="variables">
         <h3>Variables</h3>
-        <pre>{JSON.stringify(variables, null, 2)}</pre>
+        <ul>
+          {Object.entries(state.variables).map(([key, value]) => (
+            <li key={key}>{key}: {String(value)}</li>
+          ))}
+        </ul>
       </div>
-
+      
       <div className="execution-stack">
         <h3>Execution Stack</h3>
         <ul>
-          {executionStack.map((item, index) => (
-            <li key={index}>{item.type || item}</li>
+          {state.executionStack.map((element, index) => (
+            <li key={index}>{element.type}: {element.content}</li>
           ))}
         </ul>
       </div>
