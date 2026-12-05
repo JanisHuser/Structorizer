@@ -776,7 +776,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -798,7 +798,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-10",
+    "assignee": "fixer:REQ-1",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -843,6 +843,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-1"
+      },
+      {
+        "t": 1796466539.7,
+        "status": "assigned",
+        "by": "fixer:REQ-1",
+        "note": ""
+      },
+      {
+        "t": 1796466539.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-1",
+        "note": ""
       }
     ]
   },
@@ -865,7 +877,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -887,7 +899,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-11",
+    "assignee": "fixer:REQ-1",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -932,6 +944,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-1"
+      },
+      {
+        "t": 1796466539.7,
+        "status": "assigned",
+        "by": "fixer:REQ-1",
+        "note": ""
+      },
+      {
+        "t": 1796466539.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-1",
+        "note": ""
       }
     ]
   },
@@ -954,7 +978,7 @@
     ],
     "story": "US-1",
     "depends_on": [],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -976,7 +1000,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-12",
+    "assignee": "fixer:REQ-1",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1021,6 +1045,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-1"
+      },
+      {
+        "t": 1796466539.7,
+        "status": "assigned",
+        "by": "fixer:REQ-1",
+        "note": ""
+      },
+      {
+        "t": 1796466539.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-1",
+        "note": ""
       }
     ]
   },
@@ -1047,7 +1083,7 @@
       "TKT-11",
       "TKT-12"
     ],
-    "status": "reopened",
+    "status": "in_progress",
     "key": "",
     "parent": "",
     "links": [],
@@ -1069,7 +1105,7 @@
       }
     ],
     "created_by": "scrum-master",
-    "assignee": "builder:TKT-13",
+    "assignee": "fixer:REQ-1",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -1114,6 +1150,18 @@
         "status": "reopened",
         "by": "qa",
         "note": "FAIL in QA round 1: REQ-1"
+      },
+      {
+        "t": 1796466539.7,
+        "status": "assigned",
+        "by": "fixer:REQ-1",
+        "note": ""
+      },
+      {
+        "t": 1796466539.7,
+        "status": "in_progress",
+        "by": "fixer:REQ-1",
+        "note": ""
       }
     ]
   },
