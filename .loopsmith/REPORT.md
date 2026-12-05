@@ -5,7 +5,7 @@ Iteration 4 · status **verifying**
 | Req | Title | Check | Review | Result |
 |---|---|---|---|---|
 | REQ-1 | Create NS diagrams visually | pass | pass | ✅ |
-| REQ-2 | Generate code from diagrams | — | — | ⏳ |
+| REQ-2 | Generate code from diagrams | pass | fail | ❌ |
 | REQ-3 | Simulate algorithm execution | — | — | ⏳ |
 | REQ-4 | Save and load projects | — | — | ⏳ |
 | REQ-5 | Browser Compatibility | — | — | ⏳ |
@@ -22,8 +22,8 @@ Iteration 4 · status **verifying**
 ## Sprints
 
 - ✅ S0 Architecture: Walking skeleton of Structorizer with core components and structure
-- ▶ S1 Core diagram creation functionality with drag-and-drop elements (US-1)
-- ⬜ S2 Code generation from diagrams in Java and Python (US-2)
+- ✅ S1 Core diagram creation functionality with drag-and-drop elements (US-1)
+- ▶ S2 Code generation from diagrams in Java and Python (US-2)
 - ⬜ S3 Algorithm simulation with execution tracking (US-3)
 - ⬜ S4 Project persistence and management (US-4)
 
@@ -34,19 +34,19 @@ Iteration 4 · status **verifying**
 | tests | ✅ pass | `npm test` · coverage 100.0% |
 | run | ✅ pass | started, ready, smoke passed |
 | structure | ✅ pass | gate report · 0 new / 6 violations |
-| quality | ❌ fail | gate report · 9 new / 1118 findings |
+| quality | ❌ fail | gate report · 18 new / 1124 findings |
 
 ### Quality goals
 
 | Goal | Target | Actual | |
 |---|---|---|---|
-| Lint + format errors | <= 0 | 3 | ❌  |
-| Type errors | 0 | 6 | ❌  |
+| Lint + format errors | <= 0 | 5 | ❌  |
+| Type errors | 0 | 8 | ❌  |
 | Functions over complexity | 0 (max 10) | 0 | ✅  |
 | Functions too long | 0 (max 60 lines) | 0 | ✅  |
 | Files too long | 0 (max 500 lines) | 0 | ✅  |
 | Test coverage | >= 70% | 100.0 | ✅  |
-| Duplicated code | <= 3% | 2.6 | ✅  |
+| Duplicated code | <= 3% | 3.0 | ✅  |
 | Security findings (medium+) | 0 | 0 | ✅  |
 | Committed secrets | 0 | 0 | ✅  |
 | Suppression comments | <= 5 | 1 | ✅  |
@@ -59,8 +59,9 @@ Iteration 4 · status **verifying**
 - iteration 2: 0 passed, failing: REQ-1
 - iteration 3: 1 passed, failing: none
 - iteration 4: 1 passed, failing: none
+- iteration 4: 1 passed, failing: REQ-2
 
 ## Token usage
 
-959 LLM calls · 9'637'878 prompt + 133'929 completion tokens · 124.0 min · est. cost 0.186 CHF
+1292 LLM calls · 12'811'572 prompt + 186'764 completion tokens · 153.6 min · est. cost 0.2305 CHF
 

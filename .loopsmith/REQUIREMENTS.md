@@ -66,7 +66,7 @@ Part of: US-1
 Check: `node --test .loopsmith/acceptance/req_1.test.mjs`
 
 ## REQ-2: Generate code from diagrams
-*functional · must · automated · ⏳ not verified*
+*functional · must · automated · ❌ failing*
 
 Users can export generated code in Java and Python from their diagrams.
 
