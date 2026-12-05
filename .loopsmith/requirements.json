@@ -146,7 +146,10 @@
       "verification": "automated",
       "priority": "must",
       "kind": "functional",
-      "check": null,
+      "check": {
+        "command": "node --test .loopsmith/acceptance/req_1.test.mjs",
+        "description": "Verify users can create Nassi-Shneiderman diagrams using drag-and-drop functionality with support for while, doWhile, for, if, switch, instruction, and call elements, including nested element creation"
+      },
       "result": null,
       "passed_review": false,
       "fail_streak": 0,

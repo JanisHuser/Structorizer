@@ -63,6 +63,8 @@ Part of: US-1
 - Multiple element types are supported (while, do-while, for, if, switch, instruction, call)
 - Nested elements can be created by placing elements inside other elements
 
+Check: `node --test .loopsmith/acceptance/req_1.test.mjs`
+
 ## REQ-2: Generate code from diagrams
 *functional · must · automated · ⏳ not verified*
 
