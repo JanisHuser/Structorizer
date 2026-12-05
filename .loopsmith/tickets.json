@@ -622,7 +622,7 @@
     "requirements": [],
     "story": "",
     "depends_on": [],
-    "status": "ready",
+    "status": "in_progress",
     "key": "gate:tests",
     "parent": "",
     "links": [],
@@ -676,6 +676,18 @@
         "status": "ready",
         "by": "qa",
         "note": "still failing in QA round 2"
+      },
+      {
+        "t": 1796465048.8,
+        "status": "assigned",
+        "by": "fixer:tests",
+        "note": ""
+      },
+      {
+        "t": 1796465048.8,
+        "status": "in_progress",
+        "by": "fixer:tests",
+        "note": ""
       }
     ]
   }

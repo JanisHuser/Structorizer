@@ -17,6 +17,12 @@ export class UndoRedoService {
     // Add the new action
     this.history.push({ action, payload });
     this.currentIndex = this.history.length - 1;
+    
+    // Limit history to 50 actions
+    if (this.history.length > 50) {
+      this.history = this.history.slice(-50);
+      this.currentIndex = 49; // Index of the last element in the limited array
+    }
   }
 
   /**
@@ -65,6 +71,13 @@ export class UndoRedoService {
   clear(): void {
     this.history = [];
     this.currentIndex = -1;
+  }
+
+  /**
+   * Gets the current length of the history
+   */
+  getHistoryLength(): number {
+    return this.history.length;
   }
 }
 
