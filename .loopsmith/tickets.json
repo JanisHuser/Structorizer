@@ -1633,7 +1633,7 @@
     "comments": [],
     "created_by": "scrum-master",
     "assignee": "builder:TKT-19",
-    "attempts": 0,
+    "attempts": 1,
     "waiting_on": "",
     "history": [
       {
@@ -1656,6 +1656,24 @@
       },
       {
         "t": 1796469180.8,
+        "status": "in_progress",
+        "by": "builder:TKT-19",
+        "note": ""
+      },
+      {
+        "t": 1796469187.3,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": "retry 1/4: I'll read the task and its comments to understand what needs to be implemented for code generation functionality.\n\n<function=read_task>\n<parameter=ticket>\nTKT-19\n</parameter>\n</function>\n</tool_call>"
+      },
+      {
+        "t": 1796469187.3,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796469187.3,
         "status": "in_progress",
         "by": "builder:TKT-19",
         "note": ""
