@@ -8,11 +8,18 @@ import './App.css';
 import { useTranslation } from 'react-i18next';
 import { undoRedoService } from './services/undoRedoService';
 import type { DiagramElement } from './types/index';
+import { codeGenerationService } from './services/codeGenerationService';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'diagram' | 'code' | 'simulation' | 'project'>('diagram');
   const { t, i18n } = useTranslation();
   const [diagramElements, setDiagramElements] = useState<DiagramElement[]>([]);
+  
+  // Function to generate code from the current diagram
+  const handleGenerateCode = () => {
+    // This will trigger the automatic generation in CodeView since it's watching diagramElements
+    setActiveTab('code');
+  };
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -96,6 +103,14 @@ export const App: React.FC = () => {
             title={t('app.project')}
           >
             📁 {t('app.project')}
+          </button>
+          
+          {/* Generate Code Button */}
+          <button 
+            onClick={handleGenerateCode}
+            title={t('app.generateCode')}
+          >
+            💻 {t('app.generateCode')}
           </button>
           
           {/* Undo/Redo Controls */}
