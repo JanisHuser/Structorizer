@@ -235,7 +235,10 @@
       "verification": "automated",
       "priority": "must",
       "kind": "functional",
-      "check": null,
+      "check": {
+        "command": "node --test .loopsmith/acceptance/req_3.test.mjs",
+        "description": "Acceptance test for simulation execution requirement - verifies that the UI components and services exist with required functionality for running, stepping through, and tracking variables during algorithm simulation"
+      },
       "result": null,
       "passed_review": false,
       "fail_streak": 0,

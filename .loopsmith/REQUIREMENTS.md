@@ -96,6 +96,8 @@ Part of: US-3
 - User can step backward through execution steps
 - Input prompts appear when code requires user input
 
+Check: `node --test .loopsmith/acceptance/req_3.test.mjs`
+
 ## REQ-4: Save and load projects
 *functional · must · automated · ⏳ not verified*
 
