@@ -1,28 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { diagramService } from '../services/diagramService';
+import { codeGenerationService } from '../services/codeGenerationService';
 
-interface CodeViewProps {
-  javaCode?: string;
-  pythonCode?: string;
-  language?: 'java' | 'python';
-}
+const CodeView: React.FC = () => {
+  const [javaCode, setJavaCode] = useState<string>('// Java code will appear here');
+  const [pythonCode, setPythonCode] = useState<string>('# Python code will appear here');
+  const [selectedLanguage, setSelectedLanguage] = useState<'java' | 'python'>('java');
 
-export const CodeView: React.FC<CodeViewProps> = ({ 
-  javaCode = '', 
-  pythonCode = '', 
-  language = 'java' 
-}) => {
-  const [selectedLanguage, setSelectedLanguage] = useState<'java' | 'python'>(language);
+  useEffect(() => {
+    // Generate code when component mounts
+    const generateCode = () => {
+      const currentDiagram = diagramService.getDiagram();
+      if (currentDiagram && Array.isArray(currentDiagram)) {
+        try {
+          const generatedJavaCode = codeGenerationService.generateJavaCode(currentDiagram);
+          const generatedPythonCode = codeGenerationService.generatePythonCode(currentDiagram);
+          
+          setJavaCode(generatedJavaCode);
+          setPythonCode(generatedPythonCode);
+        } catch (error) {
+          console.error('Error generating code:', error);
+          setJavaCode('// Error generating Java code');
+          setPythonCode('// Error generating Python code');
+        }
+      }
+    };
+
+    generateCode();
+    
+    // Optional: Set up a listener for diagram changes if needed
+    // This would require more complex state management or event system
+    
+  }, []);
 
   const handleLanguageChange = (lang: 'java' | 'python') => {
     setSelectedLanguage(lang);
   };
 
   const getCodeContent = () => {
-    if (selectedLanguage === 'java') {
-      return javaCode || '// Java code will appear here';
-    } else {
-      return pythonCode || '# Python code will appear here';
-    }
+    return selectedLanguage === 'java' ? javaCode : pythonCode;
   };
 
   return (

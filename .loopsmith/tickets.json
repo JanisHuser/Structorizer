@@ -1547,7 +1547,7 @@
     "comments": [],
     "created_by": "scrum-master",
     "assignee": "builder:TKT-18",
-    "attempts": 0,
+    "attempts": 1,
     "waiting_on": "",
     "history": [
       {
@@ -1570,6 +1570,24 @@
       },
       {
         "t": 1796468958.0,
+        "status": "in_progress",
+        "by": "builder:TKT-18",
+        "note": ""
+      },
+      {
+        "t": 1796468964.4,
+        "status": "ready",
+        "by": "scrum-master",
+        "note": "retry 1/4: Let me read the task and its comments to understand what needs to be implemented.\n\n<function=read_task>\n<parameter=ticket>\nTKT-18\n</parameter>\n</function>\n</tool_call>"
+      },
+      {
+        "t": 1796468964.4,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
+      },
+      {
+        "t": 1796468964.4,
         "status": "in_progress",
         "by": "builder:TKT-18",
         "note": ""
