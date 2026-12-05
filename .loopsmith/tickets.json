@@ -2095,7 +2095,7 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "in_progress",
+    "status": "review",
     "key": "",
     "parent": "",
     "links": [],
@@ -2123,6 +2123,12 @@
         "status": "in_progress",
         "by": "scrum-master",
         "note": "sub-tasks in progress"
+      },
+      {
+        "t": 1796472891.1,
+        "status": "review",
+        "by": "scrum-master",
+        "note": "all sub-tasks delivered"
       }
     ]
   },
@@ -2498,14 +2504,14 @@
     ],
     "story": "US-3",
     "depends_on": [],
-    "status": "ready",
+    "status": "assigned",
     "key": "",
     "parent": "TKT-21",
     "links": [],
     "reopens": 0,
     "comments": [],
     "created_by": "scrum-master",
-    "assignee": "",
+    "assignee": "worker-1",
     "attempts": 0,
     "waiting_on": "",
     "history": [
@@ -2520,7 +2526,14 @@
         "status": "ready",
         "by": "scrum-master",
         "note": ""
+      },
+      {
+        "t": 1796472891.1,
+        "status": "assigned",
+        "by": "worker-1",
+        "note": ""
       }
-    ]
+    ],
+    "branch": "loopsmith-ai/ticket-26/connect-simulationpanel-ui-to-simulation"
   }
 ]
