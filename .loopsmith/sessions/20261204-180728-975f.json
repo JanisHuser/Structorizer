@@ -186,9 +186,37 @@
   {
    "role": "assistant",
    "content": "**Sprint:** Sprint S2 planned: 5 tickets"
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-15`: I have successfully implemented the Java code generation service for Structorizer as required in ticket TKT-15."
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-16`: I have successfully implemented Python code generation service for Structorizer as required by ticket TKT-16. The implementation:"
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-17`: I have successfully implemented the code generation functionality for diagrams in Java and Python as required by ticket TKT-17 (REQ-2)."
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-18`: Let me read the task and its comments to understand what needs to be implemented."
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-18`: I have successfully implemented the code generation feature for diagrams in Java and Python as required by ticket TKT-18 (REQ-2)."
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-19`: I'll read the task and its comments to understand what needs to be implemented for code generation functionality."
+  },
+  {
+   "role": "assistant",
+   "content": "**Built** `TKT-19`: I have successfully implemented the code generation feature for diagrams in Java and Python as requested in ticket TKT-19."
   }
  ],
  "created": 1796407648.1851606,
- "updated": 1796467884.0346062,
+ "updated": 1796469548.5128891,
  "busy": false
 }

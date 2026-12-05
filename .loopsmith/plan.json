@@ -230,7 +230,7 @@
         "REQ-2"
       ],
       "sprint": "S2",
-      "done": false
+      "done": true
     },
     {
       "id": "T11",
@@ -240,7 +240,7 @@
         "REQ-2"
       ],
       "sprint": "S2",
-      "done": false
+      "done": true
     },
     {
       "id": "T12",
@@ -250,7 +250,7 @@
         "REQ-2"
       ],
       "sprint": "S2",
-      "done": false
+      "done": true
     },
     {
       "id": "T13",

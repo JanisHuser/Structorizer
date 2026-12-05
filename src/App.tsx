@@ -145,7 +145,7 @@ export const App: React.FC = () => {
         )}
         
         {activeTab === 'code' && (
-          <CodeView />
+          <CodeView diagramElements={diagramElements} />
         )}
         
         {activeTab === 'simulation' && (
