@@ -51,7 +51,7 @@ US-4 Save and load projects: As a user, I want to save my diagram projects local
 # Requirements
 
 ## REQ-1: Create NS diagrams visually
-*functional · must · automated · ⏳ not verified*
+*functional · must · automated · ❌ failing*
 
 Users can create Nassi-Shneiderman diagrams using drag-and-drop elements from a palette to the diagram canvas.
 
