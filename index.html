@@ -2,12 +2,222 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Structorizer</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Installable web app (iPad: Share → Add to Home Screen) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Structorizer">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a20" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=22">
+  <!-- Google Analytics with Consent Mode v2: nothing is loaded or stored until the visitor agrees (see consent in app.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    });
+    gtag('js', new Date());
+  </script>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <!-- Menu bar -->
+  <nav class="menubar">
+    <div class="brand"><span class="logo"></span>Structorizer</div>
+    <div class="menu">
+      <span class="menu-title" data-i18n="menu.file">Datei</span>
+      <div class="menu-items">
+        <button data-action="new" data-i18n="action.new">Neues Projekt</button>
+        <button data-action="open"><span data-i18n="action.open">Projekt/Datei öffnen</span> <kbd>Ctrl+O</kbd></button>
+        <button data-action="samples" data-i18n="action.samples">Beispiele…</button>
+        <button data-action="learn" data-i18n="action.learn">Lernen…</button>
+        <button data-action="save"><span data-i18n="action.save">Download</span> <kbd>Ctrl+S</kbd></button>
+        <hr>
+        <button data-action="code" data-i18n="action.code">Code exportieren</button>
+        <button data-action="image" data-i18n="action.image">Bild erstellen</button>
+      </div>
+    </div>
+    <div class="menu">
+      <span class="menu-title" data-i18n="menu.edit">Bearbeiten</span>
+      <div class="menu-items">
+        <button data-action="undo"><span data-i18n="action.undo">Rückgängig</span> <kbd>Ctrl+Z</kbd></button>
+        <button data-action="redo"><span data-i18n="action.redo">Wiederholen</span> <kbd>Ctrl+Y</kbd></button>
+        <hr>
+        <button data-action="cut"><span data-i18n="action.cut">Ausschneiden</span> <kbd>Ctrl+X</kbd></button>
+        <button data-action="copy"><span data-i18n="action.copy">Kopieren</span> <kbd>Ctrl+C</kbd></button>
+        <button data-action="paste"><span data-i18n="action.paste">Einfügen</span> <kbd>Ctrl+V</kbd></button>
+        <button data-action="duplicate"><span data-i18n="action.duplicate">Duplizieren</span> <kbd>Ctrl+D</kbd></button>
+        <hr>
+        <button data-action="delete"><span data-i18n="action.delete">Element löschen</span> <kbd data-i18n="key.delete">Entf</kbd></button>
+      </div>
+    </div>
+    <div class="menu">
+      <span class="menu-title" data-i18n="menu.help">Hilfe</span>
+      <div class="menu-items">
+        <button data-action="info" data-i18n="action.info">Info</button>
+        <button data-action="privacy" data-i18n="action.privacy">Impressum &amp; Datenschutz</button>
+      </div>
+    </div>
+    <select id="langSelect" data-i18n-title="language"></select>
+  </nav>
+
+  <!-- Tabs -->
+  <div class="tabbar">
+    <div id="tabs"></div>
+    <button id="addTab" data-i18n-title="tab.add">+</button>
+    <button id="taskBtn" class="task-btn" hidden><i>✎</i> <span data-i18n="task.button">Aufgabe</span></button>
+    <button id="runBtn" class="run-btn" title="Ctrl+Enter"><i>▶</i> <span data-i18n="run.button">Ausführen</span></button>
+  </div>
+
+  <main>
+    <aside id="sidebar">
+      <div class="side-scroll">
+      <div class="palette">
+        <h3 data-i18n="palette.loops">Schleifen</h3>
+        <div class="tool" draggable="true" data-type="while"><i>↻</i><span data-i18n="el.while.name">While-Schleife</span></div>
+        <div class="tool" draggable="true" data-type="dowhile"><i>↺</i><span data-i18n="el.dowhile.name">DoWhile-Schleife</span></div>
+        <div class="tool" draggable="true" data-type="for"><i>#</i><span data-i18n="el.for.name">For-Schleife</span></div>
+        <h3 data-i18n="palette.decisions">Entscheidungen</h3>
+        <div class="tool" draggable="true" data-type="if"><i>?</i><span data-i18n="el.if.name">If-Abfrage</span></div>
+        <div class="tool" draggable="true" data-type="switch"><i><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M8 6 3 10v4M8 6v8M8 6l5 4v4"/></svg></i><span data-i18n="el.switch.name">Mehrfachauswahl</span></div>
+        <h3 data-i18n="palette.other">Weitere Elemente</h3>
+        <div class="tool" draggable="true" data-type="instruction"><i>=</i><span data-i18n="el.instruction.name">Anweisung</span></div>
+        <div class="tool" draggable="true" data-type="call"><i>ƒ</i><span data-i18n="el.call.name">Funktion</span></div>
+        <div class="tool" draggable="true" data-type="jump"><i>↩</i><span data-i18n="el.jump.name">Aussprung</span></div>
+        <div class="tool" draggable="true" data-type="parallel"><i>∥</i><span data-i18n="el.parallel.name">Parallel</span></div>
+      </div>
+
+      <div id="props" class="props" hidden>
+        <h3 id="propTitle">Element</h3>
+        <label><span id="propLabel">Text</span> <textarea id="propText" rows="2"></textarea></label>
+        <div id="caseProps"></div>
+        <div class="prop-actions">
+          <button data-action="duplicate" data-i18n-title="action.duplicate"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M12 10v4M10 12h4"/></svg></button>
+          <button data-action="copy" data-i18n-title="action.copy"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          <button data-action="paste" data-i18n-title="action.paste"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7.5 4V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1"/><path d="M7.5 9h5M7.5 12h5"/></svg></button>
+        </div>
+        <button id="deleteBtn" class="danger" data-i18n="action.delete" disabled>Element löschen</button>
+      </div>
+      </div>
+
+      <button id="collapseBtn" class="collapse"><span class="arrow">‹</span> <span data-i18n="sidebar.collapse">Menu verkleinern</span></button>
+    </aside>
+
+    <section id="canvas">
+      <div id="diagram"></div>
+    </section>
+
+    <!-- Exercise from a library: description, Check, grading result (learn.js) -->
+    <aside id="taskPanel" hidden>
+      <header>
+        <span id="taskTitle"></span>
+        <button id="taskClose" class="close" data-i18n-title="common.close">×</button>
+      </header>
+      <div id="taskBody"></div>
+      <div class="task-actions">
+        <button id="taskCheck" class="primary" data-i18n="task.check" disabled>Prüfen</button>
+        <button id="taskSolution" data-i18n="task.solution" hidden>Musterlösung öffnen</button>
+      </div>
+      <div id="taskResult"></div>
+    </aside>
+
+    <!-- Step-through run: controls, variables, output -->
+    <aside id="runPanel" hidden>
+      <header>
+        <span data-i18n="run.title">Ausführen</span>
+        <button id="runClose" class="close" data-i18n-title="common.close">×</button>
+      </header>
+      <div class="run-controls">
+        <button id="runBack" data-i18n-title="run.backTitle" disabled><i>⏮</i> <span data-i18n="run.back">Zurück</span></button>
+        <button id="runStep" title="F10 / →"><i>⏭</i> <span data-i18n="run.step">Schritt</span></button>
+        <button id="runPlay" class="primary"><i>▶</i> <span data-i18n="run.play">Abspielen</span></button>
+        <button id="runRestart" data-i18n-title="run.restart">↺</button>
+      </div>
+      <label class="run-speed"><span data-i18n="run.speed">Tempo</span> <input type="range" id="runSpeed" min="0" max="4" step="1" value="2"></label>
+      <div id="runStatus" class="run-status"></div>
+      <h3 data-i18n="run.vars">Variablen</h3>
+      <table id="runVars"></table>
+      <h3 data-i18n="run.output">Ausgabe</h3>
+      <pre id="runOutput"></pre>
+      <p class="run-hint" data-i18n-html="run.hint"></p>
+    </aside>
+  </main>
+
+  <!-- Start dialog -->
+  <dialog id="startDialog">
+    <h4 data-i18n="language">Sprache</h4>
+    <div id="langPicker" class="lang-picker"></div>
+    <h4 data-i18n="start.new">Neues Projekt erstellen:</h4>
+    <input id="newTitle" data-i18n-placeholder="start.title" placeholder="Projekttitel">
+    <button id="createBtn" data-i18n="start.create" disabled>Projekt erstellen</button>
+    <h4 data-i18n="start.open">Projekt aus Datei öffnen:</h4>
+    <button id="openBtn" data-i18n="start.choose">Datei auswählen…</button>
+    <button id="samplesBtn" data-i18n="start.samples">Beispiel öffnen…</button>
+    <button id="learnBtn" data-i18n="start.learn">Lernen: Beispiele &amp; Aufgaben…</button>
+    <button id="lastBtn" class="primary" data-i18n="start.last">Zuletzt bearbeitetes Projekt laden</button>
+  </dialog>
+
+  <!-- Cookie consent (shown once, before the start dialog) -->
+  <dialog id="consentDialog" closedby="none">
+    <h4 data-i18n="consent.title">Cookies &amp; Statistik</h4>
+    <p data-i18n="consent.text"></p>
+    <p><a href="#" id="consentMore" data-i18n="consent.more">Mehr dazu</a></p>
+    <div class="ask-actions">
+      <button id="consentAccept" class="primary" data-i18n="consent.accept">Akzeptieren</button>
+      <button id="consentDecline" data-i18n="consent.decline">Ablehnen</button>
+    </div>
+  </dialog>
+
+  <!-- Generic info / code dialog -->
+  <dialog id="infoDialog" class="info">
+    <header><span id="infoTitle">Information</span><button class="close" data-close data-i18n-title="common.close">×</button></header>
+    <div id="infoBody"></div>
+  </dialog>
+
+  <!-- Edit element text (touch devices: instead of the small sidebar field) -->
+  <dialog id="editDialog">
+    <form method="dialog">
+      <h4 id="editTitle"></h4>
+      <label id="editLabel" for="editText"></label>
+      <textarea id="editText" rows="3"></textarea>
+      <div class="ask-actions">
+        <button value="ok" class="primary">OK</button>
+        <button value="cancel" formnovalidate data-i18n="common.cancel">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Small question dialog (replaces prompt / confirm, which some browsers block) -->
+  <dialog id="askDialog">
+    <form method="dialog">
+      <h4 id="askTitle"></h4>
+      <input id="askInput" autocomplete="off">
+      <!-- OK comes first so that Enter submits it (shown on the right via row-reverse) -->
+      <div class="ask-actions">
+        <button value="ok" class="primary" id="askOk">OK</button>
+        <button value="cancel" formnovalidate data-i18n="common.cancel">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="fileInput" accept=".json,.struct" hidden>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="i18n.js?v=13"></script>
+  <script src="codegen.js?v=2"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="grader.js?v=1"></script>
+  <script src="library.js?v=2"></script>
+  <script src="app.js?v=16"></script>
+  <script src="run.js?v=6"></script>
+  <script src="learn.js?v=1"></script>
 </body>
 </html>
