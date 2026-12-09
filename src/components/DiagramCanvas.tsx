@@ -13,31 +13,31 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
   onElementsChange,
   onDropElement
 }) => {
-  const [draggedElement, setDraggedElement] = useState<DiagramElement | null>(null);
-
-  const handleDragStart = (e: React.DragEvent, element: DiagramElement) => {
-    e.dataTransfer.setData('element', JSON.stringify(element));
-    setDraggedElement(element);
-  };
-
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
 
+  // Palette items carry their type in dataTransfer; each drop creates a new element.
   const handleDrop = (e: React.DragEvent, targetElementId?: string) => {
     e.preventDefault();
-    
-    if (!draggedElement) return;
-    
-    // Call the parent drop handler if provided
+    // Stop nested drops from bubbling up to the parent and the canvas.
+    e.stopPropagation();
+
+    const elementType = e.dataTransfer.getData('elementType');
+    if (!elementType) return;
+
+    const newElement: DiagramElement = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+      type: elementType,
+      content: '',
+      children: [],
+    };
+
     if (onDropElement) {
-      onDropElement(draggedElement, targetElementId);
+      onDropElement(newElement, targetElementId);
     } else {
-      // Fallback: add to root level if no handler provided
-      onElementsChange([...elements, draggedElement]);
+      onElementsChange([...elements, newElement]);
     }
-    
-    setDraggedElement(null);
   };
 
   const renderElement = (element: DiagramElement, depth: number = 0) => {
@@ -49,8 +49,6 @@ export const DiagramCanvas: React.FC<DiagramCanvasProps> = ({
         className={`diagram-element ${element.type} ${isNested ? 'nested' : ''}`}
         onDragOver={handleDragOver}
         onDrop={(e) => handleDrop(e, element.id)}
-        draggable
-        onDragStart={(e) => handleDragStart(e, element)}
       >
         <div className="element-content">
           {element.content || element.type}

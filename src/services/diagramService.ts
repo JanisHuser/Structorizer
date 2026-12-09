@@ -131,8 +131,9 @@ export class DiagramService {
       }
       
       // Check if children exists and is an array before accessing its length
-      if (Array.isArray(diagram[i].children) && diagram[i].children.length > 0) {
-        if (this.removeElement(diagram[i].children, id)) {
+      const children = diagram[i].children;
+      if (Array.isArray(children) && children.length > 0) {
+        if (this.removeElement(children, id)) {
           return true;
         }
       }

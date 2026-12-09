@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { DiagramCanvas } from './components/DiagramCanvas';
 import { ElementPalette } from './components/ElementPalette';
 import CodeView from './components/CodeView';
-import { SimulationPanel } from './components/SimulationPanel';
+import SimulationPanel from './components/SimulationPanel';
 import { ProjectManager } from './components/ProjectManager';
 import './App.css';
 import { useTranslation } from 'react-i18next';
 import { undoRedoService } from './services/undoRedoService';
 import type { DiagramElement } from './types/index';
-import { codeGenerationService } from './services/codeGenerationService';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'diagram' | 'code' | 'simulation' | 'project'>('diagram');
@@ -34,11 +33,6 @@ export const App: React.FC = () => {
       i18n.changeLanguage(savedLanguage);
     }
   }, [i18n]);
-
-  // Handle adding elements to the diagram
-  const handleAddElement = (element: DiagramElement) => {
-    setDiagramElements(prev => [...prev, element]);
-  };
 
   // Handle dropping an element onto the canvas
   const handleDropElement = (element: DiagramElement, parentId?: string) => {
@@ -150,7 +144,7 @@ export const App: React.FC = () => {
       <main className="app-main">
         {activeTab === 'diagram' && (
           <div className="app-content">
-            <ElementPalette onElementDragStart={handleAddElement} />
+            <ElementPalette />
             <DiagramCanvas 
               elements={diagramElements} 
               onElementsChange={setDiagramElements}
